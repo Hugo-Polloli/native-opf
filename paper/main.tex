@@ -1,0 +1,881 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nnz}{\operatorname{nnz}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\input{macros_v91}
+
+% ----------------------------------------------------------------------------
+% Values below complete macros_v91.tex, which is generated from the CSVs.
+% Ratios are computed here from the generated times, so they follow any refresh.
+% \providecommand fills a name only if the generator does not define it.
+% ----------------------------------------------------------------------------
+\newcommand{\onedec}[1]{\num[round-mode=places,round-precision=1]{\fpeval{#1}}}
+\newcommand{\twodec}[1]{\num[round-mode=places,round-precision=2]{\fpeval{#1}}}
+\newcommand{\nodec}[1]{\num[round-mode=places,round-precision=0]{\fpeval{#1}}}
+\newcommand{\tms}[1]{\ensuremath{\onedec{#1}\times}}
+\newcommand{\tmz}[1]{\ensuremath{\nodec{#1}\times}}
+
+% Session description and values of the two-repeat run (results_v91_sota_clean.csv).
+% If the generator switches to another run, it must define these names as well.
+\ifnum\benchRepeats=5\else
+  \PackageWarning{native-opf}{benchRepeats is not 5: check that the session notes and
+  the 30000_goc and tol=1e-6 fallbacks below match the run in macros_v91.tex}%
+\fi
+\providecommand{\benchSessionNote}{The external baselines and the \code{1.0.0} arms ran in two consecutive sessions on the same day (runs \code{baselines\_20261225T213536Z} and \code{v91\_20261225T215755Z}), so they are not interleaved with each other.}
+\providecommand{\benchStatistic}{arithmetic means}
+\providecommand{\benchPinningNote}{No CPU affinity was set and no power-state control was applied.}
+\providecommand{\benchSpreadNote}{Two repeats do not support a confidence interval. The largest spread is \code{MadNLP+MA27} on \code{13659\_pegase}, which took 15.5\,s and 9.0\,s for the same 85 iterations, so that ratio is known only to within a factor of about 1.7. On \code{78484\_epigrids}, \code{1.0.0-8T} took 1.87\,s and 2.14\,s.}
+\providecommand{\vFlagGocThreeCudssClean}{16.68}      % s, mean of 18.22 (verified, +30.2% cost) and 15.14 (max_iter)
+\providecommand{\vFlagGocThreeCudssCleanSix}{14.218}  % s, mean of 15.13 (max_iter) and 13.31
+\providecommand{\vFlagGocTwoSadCudssSix}{3.440}       % s
+\providecommand{\vFlagGocThreeMnMaIter}{180}
+\providecommand{\vFlagSumEightT}{\fpeval{\vFlagRteEightT+\vFlagPegEightT+\vFlagEpiTwoEightT+\vFlagGocTwoSadEightT+\vFlagGocThreeEightT+\vFlagEpiSevEightT}}
+\providecommand{\vFlagSumOneT}{\fpeval{\vFlagRteOneT+\vFlagPegOneT+\vFlagEpiTwoOneT+\vFlagGocTwoSadOneT+\vFlagGocThreeOneT+\vFlagEpiSevOneT}}
+\providecommand{\vFlagSumCudssVer}{\fpeval{\vFlagRteCudssVer+\vFlagPegCudssVer+\vFlagEpiTwoCudssVer+\vFlagGocTwoSadCudssVer+\vFlagGocThreeCudssVer+\vFlagEpiSevCudssVer}}
+
+% Nominal sweep (results_v91_nominal.csv).
+\providecommand{\vNominalMaxKktOneT}{$9.74\times 10^{-7}$}
+\providecommand{\vDecSlowerEightT}{81}                % files where 8T wall > 1T wall
+
+% Ratios derived from the generated times.
+\newcommand{\vFlagRteSpdMnMa}{\tmz{\vFlagRteMnMa/\vFlagRteEightT}}
+\newcommand{\vFlagPegSpdMnMa}{\tmz{\vFlagPegMnMa/\vFlagPegEightT}}
+\newcommand{\vOneTList}{\vFlagRteIpopt/\vFlagRteOneT,\vFlagPegIpopt/\vFlagPegOneT,\vFlagEpiTwoIpopt/\vFlagEpiTwoOneT,\vFlagGocTwoSadIpopt/\vFlagGocTwoSadOneT,\vFlagEpiSevIpopt/\vFlagEpiSevOneT}
+\newcommand{\vSpeedupOneTIpoptRange}{$\nodec{min(\vOneTList)}\times$ to $\nodec{max(\vOneTList)}\times$}
+\newcommand{\vSumSpdCudssBest}{\tms{\vFlagSumCudssVer/\vFlagSumEightT}}
+\newcommand{\vDecIterRatio}{\tms{\vFlagEpiSevIpoptIter/\vFlagEpiSevIter}}
+\newcommand{\vDecMsNative}{\nodec{1000*\vFlagEpiSevOneT/\vFlagEpiSevIter}}
+\newcommand{\vDecMsIpopt}{\nodec{1000*\vFlagEpiSevIpopt/\vFlagEpiSevIpoptIter}}
+\newcommand{\vDecMsRatio}{\tms{(\vFlagEpiSevIpopt/\vFlagEpiSevIpoptIter)/(\vFlagEpiSevOneT/\vFlagEpiSevIter)}}
+\newcommand{\vDecThreads}{\tms{\vFlagEpiSevOneT/\vFlagEpiSevEightT}}
+\newcommand{\vDecThreadEff}{\nodec{100*\vFlagEpiSevOneT/\vFlagEpiSevEightT/8}\%}
+% H100: best verified MadNLP+cuDSS total per grid in Table 2 of arXiv:2510.05885.
+\newcommand{\vHList}{1.75/\vFlagPegEightT,2.78/\vFlagEpiTwoEightT,3.03/\vFlagGocTwoTypEightT,3.91/\vFlagGocThreeEightT,10.10/\vFlagEpiSevEightT}
+\newcommand{\vSpdHhundred}{\tms{min(\vHList)} to \tms{max(\vHList)}}
+\newcommand{\vRtxHhundredEpiSev}{\ensuremath{\twodec{\vFlagEpiSevCudssVer/10.10}\times}}
+\newcommand{\vRtxHhundredPeg}{\tms{\vFlagPegCudssVer/1.75}}
+\newcommand{\vRtxHhundredGoc}{\tms{\vFlagGocThreeCudssVer/3.91} to \tms{\vFlagGocThreeCudssClean/3.91}}
+
+% Instruction-set builds on 78484_epigrids, median of 5 pinned runs (results_final_5rep/ablations_v91.csv), s.
+\providecommand{\vIsaScalarOneT}{9.03}
+\providecommand{\vIsaAvxTwoOneT}{3.99}
+\providecommand{\vIsaAvxFiveOneT}{3.83}
+\providecommand{\vIsaScalarEightT}{2.57}
+\providecommand{\vIsaAvxTwoEightT}{1.90}
+\providecommand{\vIsaAvxFiveEightT}{1.90}
+\newcommand{\vDecSimd}{\tms{\vIsaScalarOneT/\vIsaAvxFiveOneT}}
+\newcommand{\vDecMsScalar}{\nodec{1000*\vIsaScalarOneT/\vFlagEpiSevIter}}
+\newcommand{\vDecMsScalarRatio}{\tms{(\vFlagEpiSevIpopt/\vFlagEpiSevIpoptIter)/(\vIsaScalarOneT/\vFlagEpiSevIter)}}
+
+% N-1 screening with v9.1 (results_final_5rep/rte_n1_v91.csv, 200 outages).
+\providecommand{\vScrSmallConv}{97 of 100}
+\providecommand{\vScrSmallWall}{0.99}
+\providecommand{\vScrSmallRate}{101}
+\providecommand{\vScrLargeConv}{56 of 100}
+\providecommand{\vScrLargeWall}{7.19}
+\providecommand{\vScrLargeRate}{14}
+\providecommand{\vScrLargeScale}{$7.2\times$}
+\providecommand{\vScrLargeWaste}{83\%}
+
+% 14 networks outside the panels: v9.1 from results_final_5rep/unseen14_v91.csv, baselines
+% from results_v9_sota_hsl_ma27.csv and results_v9_sota_unseen14.csv.
+\providecommand{\vOopIpoptAll}{$14.8\times$ / $14.9\times$}
+\providecommand{\vOopIpoptLarge}{$58.7\times$ / $36.9\times$}
+\providecommand{\vOopMnMaAll}{$19.5\times$ / $19.6\times$}
+\providecommand{\vOopCudssSmall}{$148.8\times$ / $143.6\times$}
+\providecommand{\vOopCudssMid}{$30.0\times$ / $30.1\times$}
+\providecommand{\vOopCudssLarge}{$18.3\times$ / $10.0\times$}
+
+\title{Eliminated Bus-Block Interior-Point Methods for Large-Scale\\
+AC Optimal Power Flow on CPUs}
+
+\author{Hugo Polloli\\
+\small Independent Researcher, Lyon, France}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe \code{native-opf 1.0.0}, a CPU solver written in Rust for continuous single-period polar alternating-current optimal power flow (AC-OPF), and compare it with tuned general-purpose nonlinear programming (NLP) stacks on one workstation.
+The solver eliminates generator variables, bound slacks, angle-difference slacks and two-end thermal slacks into a symmetric $4 n_b \times 4 n_b$ Karush-Kuhn-Tucker (KKT) system on the bus graph.
+The $4\times 4$ bus-block structure goes back to Sun et al.\ (1984), and a reduced interior-point correction equation with a rearranged data structure to Wei et al.\ (1998). We combine it with a static supernodal block $LDL^\top$ factorization, exact Bunch-Parlett $4\times 4$ pivots, SIMD kernels, subtree parallelism and a one-sided variant of Gondzio centrality corrections.
+On the 198 nominal PGLib-OPF v23.07 files, \vNominalConv{} solves pass two external float64 KKT checks at a cost-normalized tolerance of $10^{-5}$, with \vNominalRecoveries{} needing the recovery mode, in \vNominalWallEightT\,s total on 8 threads and \vNominalWallOneT\,s on one.
+On \code{78484\_epigrids}, a synthetic grid covering the footprint of the US Eastern Interconnection (78{,}478 active buses), the end-to-end time is \vFlagEpigridsEightT\,s on 8 threads and \vFlagEpigridsOneT\,s on one. On the same machine, \code{IPOPT} with \code{HSL MA27} takes \vIpoptEpigridsTuned\,s and \code{MadNLP} with \code{cuDSS} on an RTX~3070 takes \vCudssEpigridsVerWall\,s.
+Single-threaded \code{1.0.0} is \vSpeedupOneTIpoptRange{} faster than \code{IPOPT+MA27} on the five flagship grids that \code{IPOPT} solved; on the sixth, \code{IPOPT} reached its 120\,s time limit. On \code{78484\_epigrids} the gap to the 8-thread solver is roughly the product of \vDecIterRatio{} fewer iterations, \vDecMsScalarRatio{} less time per iteration without SIMD, \vDecSimd{} from SIMD and \vDecThreads{} from threading. All 35 feasible networks that the parser accepts from two repositories outside PGLib are also solved and verified.
+The 8-thread times are \vSpdHhundred{} shorter than published \code{MadNLP+cuDSS} times on an NVIDIA H100, in a comparison that mixes hardware, formulation and tolerance.
+The study covers first-order optimality only and includes no local runs of \code{HSL MA57}, \code{KNITRO} or a datacenter GPU.
+The software and its verifiers were written by AI coding agents under the author's direction (Section~\ref{sec:ai}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} AC optimal power flow, interior-point methods, sparse direct factorization, supernodal $LDL^\top$, multiple centrality corrections, PGLib-OPF.
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Alternating-current optimal power flow (AC-OPF) is the non-convex optimization problem underlying economic dispatch, locational marginal pricing (LMP) and $N-1$ security screening in transmission networks~\cite{zimmerman2011matpower,wang2007computational,babaeinejadsarookolaee2019pglib}.
+Continental-scale models contain $10^4$ to $8 \times 10^4$ buses and $1.5\times 10^4$ to $1.3 \times 10^5$ branches.
+The time of a single solve matters when hundreds of contingencies or thousands of load and renewable scenarios have to be screened.
+
+Exact AC-OPF is usually solved with general-purpose interior-point NLP solvers such as \code{IPOPT}~\cite{wachter2006ipopt} and \code{MadNLP}~\cite{shin2024gpu,pacaud2026condensed}, coupled to CPU sparse symmetric indefinite solvers (\code{HSL MA27}~\cite{duff1983ma27}, \code{MA57}~\cite{duff2004ma57}, \code{MUMPS}, \code{Panua Pardiso}) or to condensed KKT systems factorized on GPUs with \code{cuDSS}~\cite{pacaud2026condensed,montoison2025madncl}.
+These stacks accept arbitrary NLPs. For polar AC-OPF, four of their properties can be specialized:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{KKT dimension.} \code{ExaModelsPower.jl}~\cite{johnson2025examodelspower}, used by our \code{MadNLP} arms, adds four branch-flow variables $(p_{ft}, q_{ft}, p_{tf}, q_{tf})$ per branch to expose SIMD-parallel derivatives. On \code{78484\_epigrids} this gives 674{,}562 variables and 1{,}039{,}062 constraints~\cite{montoison2025madncl}. Our \code{IPOPT} arm is \emph{not} lifted: its variables are $(V,\theta,p,q)$ and its derivatives come from compiled Rust callbacks. It still hands \code{MA27} a scalar saddle-point system that includes generator variables and inequality slacks.
+  \item \emph{Pivoting.} General sparse indefinite codes choose $1\times 1$ and $2\times 2$ scalar pivots numerically during factorization. The AC-OPF bus graph is sparse (average degree about 3.2) and does not change between iterations, so a static ordering with dense block pivots is possible.
+  \item \emph{Front size.} On \code{78484\_epigrids} our minimum-fill ordering gives a largest front of 91 $4\times 4$ blocks (364 scalar rows), small enough for CPU caches and SIMD kernels.
+  \item \emph{Deployment.} \code{IPOPT} and \code{MadNLP} deployments commonly need Fortran runtimes, a Coin-HSL license or a CUDA toolchain.
+\end{enumerate}
+
+This paper measures the combined effect of specializing the formulation, the interior-point iteration and the linear algebra to the transmission bus graph.
+\code{native-opf 1.0.0} is not a general NLP solver, and the measurements say nothing about \code{IPOPT} or \code{MadNLP} on other problems.
+
+\subsection{Related Work and Prior Art}
+\label{sec:related}
+
+\paragraph{Bus-block Newton and interior-point OPF.}
+Sun, Ashley, Brewer, Hughes and Tinney~\cite{sun1984newton} grouped the voltage magnitude, the voltage angle and the two power-balance multipliers of each bus into a $4\times 4$ block, so that the Newton matrix of the OPF Lagrangian inherits the sparsity of the bus admittance matrix. They handled inequalities with an active set and quadratic penalties.
+Granville~\cite{granville1994optimal} and Wu, Debs and Marsten~\cite{wu1994direct} applied primal-dual interior-point methods to nonlinear OPF, the latter with a predictor-corrector step.
+Wei, Sasaki, Kubokawa and Yokoyama~\cite{wei1998interior} eliminated the functional inequalities into a reduced correction equation whose size depends on the equality constraints, and rearranged that equation into a new data structure. They report about half the fill-in of the conventional Newton OPF structure and about 15\% less CPU time on large systems. We had access to the abstract and citing literature of that paper, not its full text, so we do not compare pivoting details.
+Later work compared rectangular and polar coordinates~\cite{torres1998rectangular,jabr2002primal,capitanescu2007ipm}, and Torres and Quintana~\cite{torres2001mcc} applied Gondzio's multiple centrality corrections~\cite{gondzio1996mcc} to nonlinear OPF.
+\code{MIPS}, the interior-point solver of \code{MATPOWER}~\cite{wang2007computational,zimmerman2011matpower}, eliminates inequality slacks and multipliers and keeps the generator variables, for a system of dimension $4n_b + 2n_g$ plus any additional equality constraints.
+
+\paragraph{Decomposition across periods and contingencies.}
+\code{BELTISTOS}~\cite{kourounis2018multiperiod,kardos2018beltistos,kardos2020scopf} uses Schur complements across time periods or contingencies and passes the resulting blocks to general sparse solvers. That decomposition acts at a different level from ours, and a single-snapshot kernel could serve as its inner solver.
+
+\paragraph{GPU condensed-space methods.}
+\code{ExaModels} and \code{MadNLP} evaluate derivatives with SIMD kernels on the GPU and condense inequality slacks into systems that \code{cuDSS} can factorize with static pivoting (\code{LiftedKKT}, \code{HyKKT})~\cite{shin2024gpu,johnson2025examodelspower,pacaud2026condensed,montoison2025madncl}.
+
+\paragraph{Supernode amalgamation.}
+Supernodal factorizations commonly merge elimination-tree nodes even when the merge adds explicit zeros~\cite{ashcraft1989relaxed,ng1993supernodal,chen2008cholmod}. Section~\ref{sec:ordering} measures how such merges behave on bus graphs.
+
+\paragraph{Position of this work.}
+We do not claim the $4\times 4$ bus-block system, the elimination of inequalities into a reduced system, predictor-corrector steps or centrality corrections in OPF as new. What we add to that lineage is a specific combination and its measurement: elimination of the generator variables into the bus blocks for general two-port branches and unbounded angles, subset-only supernode amalgamation, exact $4\times 4$ block inertia with SIMD kernels and subtree parallelism, and a one-sided centrality correction. We did not find earlier published work combining these for grids of $10^4$ buses and more, but our search was not exhaustive.
+
+\subsection{Contributions}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{A specification of the eliminated $4n_b$ system and its duals (Sections~\ref{sec:formulation} and~\ref{sec:linalg}).} It covers general two-port branch admittances, two-end thermal limits and unbounded non-slack angles, the sign and unit map from solver multipliers to LMPs, and a cancellation-free Fischer-Burmeister check. We also report that a $[-\pi,\pi]$ angle box, present at one point in our solver, our verifiers and our baseline wrappers, changes the optimum of the PGLib file \code{30000\_goc\_\_api}.
+  \item \textbf{A static supernodal $4\times 4$ block $LDL^\top$ (Section~\ref{sec:linalg}).} It combines minimum-fill ordering with first-in-first-out tie-breaking, subset-only supernode amalgamation, complete-pivoting Bunch-Parlett $4\times 4$ pivots, SIMD kernels and disjoint-subtree parallelism.
+  \item \textbf{A one-sided centrality correction and on-demand inertia control (Section~\ref{sec:ipm}).} We report a failure of two-sided Gondzio corrections on \code{6495\_rte} and a one-sided variant that avoids it.
+  \item \textbf{Same-host measurements with tuned baselines (Section~\ref{sec:experiments}) and a separate cross-machine comparison (Section~\ref{sec:literature}).} We state the executed protocol, list the cases where \code{1.0.0} returns a higher cost than a comparison solver, and split the measured gap into iteration count, time per iteration, SIMD and threading. The effect of eliminating variables is not separated from that of the static block factorization.
+\end{enumerate}
+
+% ============================================================================
+\section{Mathematical Formulation, Dual Conventions, and KKT Verification}
+\label{sec:formulation}
+% ============================================================================
+
+\subsection{Continuous Single-Period Polar AC-OPF}
+\label{sec:polar_formulation}
+
+Let a connected single-island power network consist of active buses $\mathcal{V} = \{1,\dots,n_b\}$ with a single reference (slack) bus $r \in \mathcal{V}$, in-service generators $\mathcal{G} = \{1,\dots,n_g\}$ attached to buses $b(g) \in \mathcal{V}$, and in-service directed branches $\mathcal{E} = \{1,\dots,n_e\}$ connecting $f(e) \in \mathcal{V}$ to $t(e) \in \mathcal{V}$ (allowing parallel and anti-parallel circuits, disallowing self-loops $f(e)=t(e)$).
+All power and admittance quantities are normalized in per-unit (p.u.) on system base $S_{\text{base}} > 0$ (MVA); angles are in radians.
+
+Following the MATPOWER \code{makeYbus} two-port $\pi$-model polarity~\cite{zimmerman2011matpower}, each branch $e=(f,t)$ with series impedance $r_e + j x_e$, total line charging susceptance $b_e$, off-nominal tap magnitude $\tau_e > 0$ ($\tau_e = 1$ if zero in input), and phase-shift angle $\phi_e$ applied on the from-side defines $y_{s,e} = (r_e + j x_e)^{-1}$, $t_e = \tau_e e^{j\phi_e}$, and the $2\times 2$ complex branch admittance block
+\begin{equation}
+\label{eq:ybus}
+  Y_{ff,e} = \frac{y_{s,e} + j \tfrac{b_e}{2}}{\tau_e^2}, \qquad
+  Y_{ft,e} = -\frac{y_{s,e}}{t_e^*}, \qquad
+  Y_{tf,e} = -\frac{y_{s,e}}{t_e}, \qquad
+  Y_{tt,e} = y_{s,e} + j \frac{b_e}{2}.
+\end{equation}
+Writing $Y_{ab,e} = G_{ab,e} + j B_{ab,e}$ for $ab \in \{ff, ft, tf, tt\}$, the Rust solver kernel consumes the eight real coefficients $(G_{ff,e}, B_{ff,e}, \dots, G_{tt,e}, B_{tt,e})$ directly, supporting general asymmetric two-port branches (such as IIDM transformers with magnetizing conductance or \code{PowerModels.jl} asymmetric shunts $g_{fr} \ne g_{to}, b_{fr} \ne b_{to}$).
+
+With bus complex voltage $v_i = V_i e^{j\theta_i}$ and branch angle difference $\delta_e = \theta_{f(e)} - \theta_{t(e)}$, the complex power injections leaving buses $f$ and $t$ into branch $e$ are $S_{ft,e} = v_f (Y_{ff,e} v_f + Y_{ft,e} v_t)^*$ and $S_{tf,e} = v_t (Y_{tf,e} v_f + Y_{tt,e} v_t)^*$, giving real and reactive flows
+\begin{align}
+  P_{ft,e} &= G_{ff,e} V_f^2 + V_f V_t \bigl(G_{ft,e} \cos\delta_e + B_{ft,e} \sin\delta_e\bigr), \label{eq:pft}\\
+  Q_{ft,e} &= -B_{ff,e} V_f^2 + V_f V_t \bigl(G_{ft,e} \sin\delta_e - B_{ft,e} \cos\delta_e\bigr), \label{eq:qft}\\
+  P_{tf,e} &= G_{tt,e} V_t^2 + V_f V_t \bigl(G_{tf,e} \cos\delta_e - B_{tf,e} \sin\delta_e\bigr), \label{eq:ptf}\\
+  Q_{tf,e} &= -B_{tt,e} V_t^2 - V_f V_t \bigl(G_{tf,e} \sin\delta_e + B_{tf,e} \cos\delta_e\bigr). \label{eq:qtf}
+\end{align}
+Bus shunt elements have complex consumption $S_{\text{sh},i} = (G_{s,i} - j B_{s,i}) V_i^2$, so capacitive shunts ($B_{s,i} > 0$) inject reactive power into bus $i$.
+Let $\mathcal{G}_i = \{g \in \mathcal{G} : b(g) = i\}$, $\delta^+(i) = \{e \in \mathcal{E} : f(e) = i\}$, $\delta^-(i) = \{e \in \mathcal{E} : t(e) = i\}$, and let $\mathcal{E}_R = \{e \in \mathcal{E} : R_e > 0\}$ denote thermally rated branches with apparent-power limit $R_e$ (p.u.); branches with $R_e = 0$ are unconstrained.
+Similarly, let $\mathcal{E}_A \subseteq \mathcal{E}$ denote branches with finite angle-difference limits $[\theta_{\min,e}, \theta_{\max,e}]$ (MATPOWER entries with $\theta_{\min,e} = \theta_{\max,e} = 0$ or $|\theta_{\min/\max,e}| \ge 2\pi$ are unconstrained).
+
+The continuous polar AC-OPF problem is
+\begin{align}
+  \min_{V,\theta,p,q} \quad & f(p) = \sum_{g \in \mathcal{G}} \bigl(c_{2,g} p_g^2 + c_{1,g} p_g + c_{0,g}\bigr) \label{eq:obj}\\
+  \text{s.t.}\quad
+  & g_{P,i}(V,\theta,p) \coloneqq \sum_{g \in \mathcal{G}_i} p_g - P_{d,i} - \sum_{e \in \delta^+(i)} P_{ft,e} - \sum_{e \in \delta^-(i)} P_{tf,e} - G_{s,i} V_i^2 = 0, && \forall i \in \mathcal{V}, \label{eq:pbal}\\
+  & g_{Q,i}(V,\theta,q) \coloneqq \sum_{g \in \mathcal{G}_i} q_g - Q_{d,i} - \sum_{e \in \delta^+(i)} Q_{ft,e} - \sum_{e \in \delta^-(i)} Q_{tf,e} + B_{s,i} V_i^2 = 0, && \forall i \in \mathcal{V}, \label{eq:qbal}\\
+  & P_{ft,e}^2 + Q_{ft,e}^2 \le R_e^2, \qquad P_{tf,e}^2 + Q_{tf,e}^2 \le R_e^2, && \forall e \in \mathcal{E}_R, \label{eq:therm}\\
+  & \theta_{\min,e} \le \theta_{f(e)} - \theta_{t(e)} \le \theta_{\max,e}, && \forall e \in \mathcal{E}_A, \label{eq:ang}\\
+  & V_i^{\min} \le V_i \le V_i^{\max}, \quad \theta_r = 0, \quad \theta_i \in (-\infty, +\infty)\; (i \ne r), && \forall i \in \mathcal{V}, \label{eq:vbox}\\
+  & p_g^{\min} \le p_g \le p_g^{\max}, \quad q_g^{\min} \le q_g \le q_g^{\max}, && \forall g \in \mathcal{G}, \label{eq:gbox}
+\end{align}
+where $c_{2,g} = a_{2,g} S_{\text{base}}^2 \ge 0$, $c_{1,g} = a_{1,g} S_{\text{base}}$, and $c_{0,g} = a_{0,g}$ convert polynomial cost coefficients from physical units (\$/MW$^2$, \$/MW, \$) to per-unit power so $f(p)$ is in \$/h.
+Requiring $c_{2,g} \ge 0$ guarantees that every eliminated generator diagonal Hessian entry is positive. With concave costs ($c_{2,g} < 0$) an eliminated pivot can be negative, and a solver that does not count it can converge to a local maximum, so the input layer rejects such costs. No PGLib v23.07 file has $c_{2,g} < 0$.
+
+\subsection{Unbounded Bus Angles and the \texorpdfstring{\code{30000\_goc\_\_api}}{30000\_goc\_\_api} Finding}
+\label{sec:unbounded_va}
+
+In standard AC-OPF (\code{MATPOWER}, \code{PowerModels.jl}, \code{ExaModelsPower}), non-slack bus angles $\theta_i$ are strictly unbounded in $(-\infty, +\infty)$ because branch angle-difference constraints~\eqref{eq:ang} act on unwrapped angles.
+A long radial or meshed transmission corridor, or a cascade of phase-shifting transformers, can legitimately accumulate $|\theta_i| > \pi$ relative to $\theta_r = 0$.
+
+An earlier version of our solver (\code{v9}) imposed $\theta_i \in [-\pi, \pi]$. The same box was present in its internal check, in both external verifiers and in the \code{IPOPT} and \code{MadNLP} benchmark wrappers, so no comparison between them exposed it. An audit against the MATPOWER model definition did.
+On 197 of the 198 nominal PGLib v23.07 files the box is inactive (the largest angle is $2.688$\,rad, on \code{30000\_goc}). On \code{30000\_goc\_\_api}, the unbounded optimum has 77 buses with $|\theta_i| > \pi$, reaching $3.382$\,rad ($193.8^\circ$), at a cost of \$1{,}777{,}930.63.
+With the box in place, \code{v9} behaved as follows:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item 21 buses are pinned at $\theta_i = +\pi$, with artificial multipliers up to \$302.81/rad;
+  \item the dispatch of one generator shifts by $900.68$\,MW, voltage magnitudes shift by up to $0.167$\,p.u., and the cost rises by \$150.04 (0.0084\%);
+  \item the point violates the KKT conditions of the unbounded problem with a residual of $5.26 \times 10^{-2}$, although every check that includes the box accepts it.
+\end{itemize}
+In \code{1.0.0}, an unbounded coordinate ($l_i = -\infty$, $u_i = +\infty$) contributes no barrier slope, no curvature and no multiplier, and non-slack angles are unbounded in the solver, in both external verifiers and in all benchmark arms.
+\code{1.0.0} converges on \code{30000\_goc\_\_api} in 85 iterations on 8 threads (84 on one) to \$1{,}777{,}930.63, with an external KKT residual of $9.26\times 10^{-7}$. The cost agrees with an unbounded \code{ExaModelsPower} run to within \$0.01.
+
+\subsection{Scaled Lagrangian and Sign Conventions for Duals and LMPs}
+\label{sec:duals}
+
+To normalize dual residuals across heterogeneous cost currencies and generator price levels, let $\mathcal{G}_{\text{free}} = \{g \in \mathcal{G} : p_g^{\max} - p_g^{\min} > 10^{-9}\}$ be the set of dispatchable generators, and define the objective scale factor
+\begin{equation}
+\label{eq:cost_scale}
+  c_{\text{scale}} \coloneqq \max\Bigl(1.0,\; \max_{g \in \mathcal{G}_{\text{free}}} \max\{|c_{2,g}|,\, |c_{1,g}|\}\Bigr).
+\end{equation}
+Excluding fixed generators ($p_g^{\min} = p_g^{\max}$) from~\eqref{eq:cost_scale} matters because a fixed generator adds only a constant to~\eqref{eq:obj}, while a high-cost fixed unit would inflate $c_{\text{scale}}$ and loosen the stopping test for every other variable.
+
+Defining $\tilde{c}_{k,g} = c_{k,g} / c_{\text{scale}}$, the solver minimizes the scaled Lagrangian
+\begin{align}
+  \mathcal{L}_{\text{native}} &= \sum_{g \in \mathcal{G}} (\tilde{c}_{2,g} p_g^2 + \tilde{c}_{1,g} p_g)
+  + \sum_{i \in \mathcal{V}} \bigl(\lambda_{p,i}\, g_{P,i} + \lambda_{q,i}\, g_{Q,i}\bigr) \nonumber\\
+  &\quad + \sum_{e \in \mathcal{E}_R} \Bigl[\mu_{f,e}\bigl(|S_{ft,e}|^2 - R_e^2\bigr) + \mu_{t,e}\bigl(|S_{tf,e}|^2 - R_e^2\bigr)\Bigr]
+  + \sum_{e \in \mathcal{E}_A} \nu_e (\theta_{f(e)} - \theta_{t(e)}) + z^\top x,
+  \label{eq:lagrangian}
+\end{align}
+where $x = (V, \theta, p, q) \in \R^{2n_b + 2n_g}$, $\mu_{f,e}, \mu_{t,e} \ge 0$, $\nu_e = \nu_e^+ - \nu_e^-$ is the signed angle-limit multiplier ($\nu_e^+ \ge 0$ on $\theta_{\max,e}$, $\nu_e^- \ge 0$ on $\theta_{\min,e}$), and $z = z^+ - z^-$ is the signed box multiplier.
+
+Because~\eqref{eq:pbal} writes power balance as generation minus demand minus outflow, stationarity on an unconstrained interior generator yields $2\tilde{c}_{2,g} p_g + \tilde{c}_{1,g} + \lambda_{p,b(g)} = 0$, forcing $\lambda_{p,i} < 0$ whenever marginal cost is positive.
+By the envelope theorem, $\partial f / \partial P_{d,i} = -\lambda_{p,i} c_{\text{scale}} / S_{\text{base}}$ in \$/MWh.
+Table~\ref{tab:duals} gives the sign and unit map from solver multipliers to MATPOWER conventions. Finite-difference perturbations of $10^{-3}$\,MW or MVA on \code{118\_ieee} and \code{1888\_rte} agree with the converted multipliers to $3\times 10^{-5}$ in the units of the table.
+
+\begin{table}[t]
+\centering
+\caption{Sign and unit conversion from the scaled dual variables in~\eqref{eq:lagrangian} to MATPOWER shadow prices ($c_{\text{scale}}$ from~\eqref{eq:cost_scale}, $S_{\text{base}}$ in MVA).}
+\label{tab:duals}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Physical Quantity & Raw Field & Conversion to Standard Units & Standard Units \\
+\midrule
+Active LMP ($\text{LMP}_P$) & $\lambda_{p,i}$ & $-\lambda_{p,i}\, c_{\text{scale}} / S_{\text{base}}$ & \$/MWh \\
+Reactive LMP ($\text{LMP}_Q$) & $\lambda_{q,i}$ & $-\lambda_{q,i}\, c_{\text{scale}} / S_{\text{base}}$ & \$/MVArh \\
+Thermal shadow (from/to, $e \in \mathcal{E}_R$) & $\mu_{f,e}, \mu_{t,e} \ge 0$ & $2 R_e\, \mu_{f/t,e}\, c_{\text{scale}} / S_{\text{base}}$ & \$/(MVA$\cdot$h) \\
+Angle-diff shadow ($e \in \mathcal{E}_A$) & $\nu_e$ (signed) & $\max(0, \pm \nu_e)\, c_{\text{scale}} \pi / 180$ & \$/deg \\
+Voltage box shadow & $z_{V,i}$ (signed) & $\max(0, \pm z_{V,i})\, c_{\text{scale}}$ & \$/p.u. \\
+Generator $P$/$Q$ box shadow & $z_{p,g}, z_{q,g}$ & $\max(0, \pm z_{p/q,g})\, c_{\text{scale}} / S_{\text{base}}$ & \$/MW, \$/MVAr \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{External KKT Verification}
+\label{sec:verification}
+
+Every accepted solution in our experiments is checked in float64 by two external verifiers. They share no code with the solver and parse the MATPOWER files themselves, but both were written by AI agents and are not independent human work (Section~\ref{sec:ai}). They check primal equality residuals $\|g_P\|_\infty, \|g_Q\|_\infty$, inequality feasibility, dual non-negativity, cost-normalized stationarity $\|\nabla_x \mathcal{L}_{\text{native}}\|_\infty$, and complementarity via the Fischer-Burmeister NCP function~\cite{fischer1992ncp}:
+\begin{equation}
+\label{eq:fb_stable}
+  \phi_{\text{FB}}(u, v) =
+  \begin{cases}
+    \dfrac{2 u v}{u + v + \sqrt{u^2 + v^2}}, & u > 0 \text{ and } v > 0, \\[8pt]
+    u + v - \sqrt{u^2 + v^2}, & \text{otherwise.}
+  \end{cases}
+\end{equation}
+The direct expression $u + v - \operatorname{hypot}(u, v)$ loses accuracy in float64 when $u = R_e^2 - |S_e|^2 \gg v = \mu_e > 0$. For a sentinel rating of $R_e = 10^6$\,p.u., $u = 10^{12}$ has a spacing between adjacent doubles above $10^{-4}$, so a multiplier error of $5\times 10^{-5}$ is computed as exactly zero.
+The first branch of~\eqref{eq:fb_stable} avoids this for all $u, v > 0$.
+
+The solver stops at an internal residual of $10^{-6}$. External acceptance requires the largest residual and violation to be below $10^{-5}$ and no positive angle-limit violation.
+These residuals are \emph{cost-normalized}: stationarity and multipliers are divided by $c_{\text{scale}}$ from~\eqref{eq:cost_scale}. An active-power stationarity residual $r$ corresponds to $r\, c_{\text{scale}} / S_{\text{base}}$ in \$/MWh.
+On the six flagship grids of Section~\ref{sec:flagship}, $c_{\text{scale}} / S_{\text{base}}$ lies between 57.6 and 140.6\,\$/MWh, so the acceptance threshold of $10^{-5}$ corresponds to at most $1.4\times 10^{-3}$\,\$/MWh, and the solver tolerance of $10^{-6}$ to at most $1.4\times 10^{-4}$\,\$/MWh. The largest value of $c_{\text{scale}}$ in the nominal corpus (31{,}290, on \code{4917\_goc}) gives $3.1\times 10^{-3}$\,\$/MWh at the acceptance threshold. Power-balance residuals are in per unit and are not affected by this normalization.
+Near the solution, $\phi_{\text{FB}}(s, z)$ behaves like $\min(s, z)$, which is a stricter measure than the product $s z$ used by \code{IPOPT} and \code{MadNLP}. Section~\ref{sec:fairness} describes how this affects the tolerances given to the baselines.
+
+% ============================================================================
+\section{Analytic \texorpdfstring{$4 n_b$}{4nb} Bus-Block Reduction and Supernodal \texorpdfstring{$LDL^\top$}{LDLT}}
+\label{sec:linalg}
+% ============================================================================
+
+\subsection{Local Analytical Elimination into the \texorpdfstring{$4 n_b \times 4 n_b$}{4nb x 4nb} Bus Graph}
+\label{sec:elimination}
+
+At each interior-point iteration with barrier target $\tau > 0$, primal regularization $\rho \ge 0$, and small dual regularization $\delta_d = 10^{-11}$, the Newton system for the full primal-dual variables $(V, \theta, p, q, \lambda_p, \lambda_q)$ and inequality slacks/multipliers has block-sparse structure governed entirely by the physical bus graph $G = (\mathcal{V}, \mathcal{E})$.
+The reduction below follows the $4\times 4$ bus-block ordering of Sun et al.~\cite{sun1984newton} and the reduced interior-point correction equation of Wei et al.~\cite{wei1998interior}, and also eliminates the generator variables. Every non-bus variable couples to one bus (generators, bus bounds) or one branch (thermal and angle limits), so it can be eliminated before matrix assembly:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Box bounds on $(V, \theta, p, q)$.} For a finite bound pair $l \le x_j \le u$ with slacks $s_l = x_j - l > 0$, $s_u = u - x_j > 0$ and duals $z_l, z_u > 0$, eliminating $\Delta z_l, \Delta z_u$ adds diagonal curvature $\sigma_j = z_l / s_l + z_u / s_u$ and right-hand-side contribution $(\tau - s_l z_l)/s_l - (\tau - s_u z_u)/s_u$. Fixed coordinates ($u - l \le 10^{-9}$, including $\theta_r = 0$) use proximal clamping; unbounded coordinates ($l=-\infty, u=+\infty$, i.e., non-slack $\theta_i$) contribute $\sigma_j = 0$ and $z_j = 0$.
+  \item \textbf{Generator elimination.} Each generator $g \in \mathcal{G}_i$ contributes two uncoupled scalar equations:
+  \begin{equation}
+  \label{eq:gen_elim}
+    h_{p,g} \Delta p_g + \Delta \lambda_{p,i} = r_{p,g}, \qquad
+    h_{q,g} \Delta q_g + \Delta \lambda_{q,i} = r_{q,g},
+  \end{equation}
+  where $h_{p,g} = 2\tilde{c}_{2,g} + \rho + \sigma_{p,g} > 0$ and $h_{q,g} = \rho + \sigma_{q,g} > 0$.
+  Solving $\Delta p_g = h_{p,g}^{-1}(r_{p,g} - \Delta \lambda_{p,i})$ and substituting into the bus-$i$ active and reactive balance rows~\eqref{eq:pbal}--\eqref{eq:qbal} subtracts $\sum_{g \in \mathcal{G}_i} h_{p,g}^{-1}$ from $(K_{ii})_{3,3}$ and $\sum_{g \in \mathcal{G}_i} h_{q,g}^{-1}$ from $(K_{ii})_{4,4}$. This removes all $2 n_g$ generator variables without fill-in.
+  \item \textbf{Two-end thermal and angle inequalities.} For each branch $e = (f, t)$, let $u_e = (V_f, \theta_f, V_t, \theta_t)^\top$. Each rated end $k \in \{f, t\}$ has squared apparent-power flow $\psi_k(u_e) = P_k^2 + Q_k^2$, slack $s_k = R_e^2 - \psi_k > 0$, dual $\mu_k > 0$, and proximal parameter $\gamma_{\text{th}} = 10^{-3}$. Eliminating $(\Delta s_k, \Delta \mu_k)$ yields the positive-semidefinite rank-1 barrier curvature plus second-order flow Hessian:
+  \begin{equation}
+  \label{eq:therm_elim}
+    \Delta H_e^{\text{th}} = \sum_{k \in \{f, t\}} \left(
+      \mu_k \nabla_{u_e}^2 \psi_k(u_e)
+      + \frac{\mu_k}{s_k + \gamma_{\text{th}} \mu_k}\, \nabla \psi_k(u_e) \nabla \psi_k(u_e)^\top
+    \right),
+  \end{equation}
+  with the rank-1 weight capped at $w_k \le \kappa_{\text{th}}$ (default $3\times 10^{10}$, backed off on ill-conditioned linear residuals).
+  Angle bounds~\eqref{eq:ang} add scalar stiffness $w_{\text{ang},e}$ to the $(\theta_f, \theta_t)$ $2\times 2$ block via $w_{\text{ang},e} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}$.
+\end{enumerate}
+
+Grouping the four remaining unknowns at each bus $i$ as $y_i = (\Delta V_i, \Delta \theta_i, \Delta \lambda_{p,i}, \Delta \lambda_{q,i})^\top \in \R^4$ produces a symmetric indefinite $4 n_b \times 4 n_b$ block-sparse KKT system $K y = b$:
+\begin{equation}
+\label{eq:kkt_block}
+  K_{ii} = \begin{pmatrix} H_{ii} & J_{ii} \\ J_{ii}^\top & C_{ii} \end{pmatrix} \in \R^{4\times 4},
+  \qquad
+  K_{ij} = \begin{pmatrix} H_{ij} & J_{ij} \\ J_{ji}^\top & 0 \end{pmatrix} \in \R^{4\times 4},
+\end{equation}
+where $C_{ii} = -\diag\bigl(\delta_d + \sum_{g \in \mathcal{G}_i} h_{p,g}^{-1},\; \delta_d + \sum_{g \in \mathcal{G}_i} h_{q,g}^{-1}\bigr) \preceq 0$ prior to elimination, and all parallel or anti-parallel branches between buses $i$ and $j$ accumulate into a single unique undirected edge block $K_{ij}$.
+On \code{78484\_epigrids}, $K$ has 78{,}478 diagonal blocks and 107{,}537 distinct off-diagonal blocks. Equilibration and residual evaluation use only these original blocks, not the filled factor.
+
+\subsection{FIFO-Bucketed Minimum-Fill Ordering and Subset-Only Supernodes}
+\label{sec:ordering}
+
+Because the sparsity pattern of $K$ in~\eqref{eq:kkt_block} is fixed across all iterations, symbolic ordering and supernode construction execute once per network.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact degree-$\le 1$ peeling and FIFO minimum-fill.} Vertices of degree $0$ or $1$ cause no fill and come first in lexicographic $(\text{fill}, \text{degree})$ order. They are eliminated first in $O(n_b + n_e)$. Remaining vertices are selected by exact incremental triangle-count fill tracking stored in a combined bucket-and-heap structure using global key $(\text{fill} \ll 20) \mid \text{deg}$. Within each low-fill/low-degree bucket, ties are broken first in, first out. On \code{78484\_epigrids} this gave fewer block updates than the alternatives we tried (minimum degree, last-in-first-out buckets and nested dissection), 5.16M against up to 6.87M, and ordering takes about 83\,ms.
+  \item \textbf{Elimination tree, postorder, and $O(\nnz(L))$ reach.} Using Liu's path-compressed elimination tree algorithm~\cite{liu1990etree}, children are sorted by ascending subtree size so the heaviest child precedes its parent in DFS postorder, which lengthens fundamental supernodes without changing fill. Symbolic row lists are computed in $O(\nnz(L))$ via row-wise elimination-tree reachability~\cite{ng1993supernodal}.
+  \item \textbf{Subset-only supernode amalgamation.} Fundamental supernodes (columns $k, k+1$ with $\text{parent}(k) = k+1$, single child, and $|\mathcal{L}_k| = |\mathcal{L}_{k+1}| + 1$) are amalgamated with an immediately preceding supernode \code{prev} \emph{only} when \code{prev} is a direct rightmost child of \code{cur}, the combined width stays within $\text{MAX\_SN\_W} = 32$ (or 47 for fundamental runs), and the external row structure of \code{prev} is a subset of \code{cur}'s row structure ($\mathcal{L}_{\text{prev}} \setminus \text{cols}(\text{cur}) \subseteq \mathcal{L}_{\text{cur}}$) with bounded added zeros ($r \ge 8$ external rows, and at most 6 added zero blocks or one twelfth of the block count $w_{\text{prev}}(w_{\text{cur}} + r)$).
+\end{enumerate}
+
+\begin{proposition}[Subtree Contiguity Under Rightmost-Child Subset Contraction]
+\label{prop:contiguity}
+Contracting an edge $(\mathrm{prev}, \mathrm{cur})$ in a postordered supernode elimination tree where $\mathrm{prev}$ immediately precedes $\mathrm{cur}$ in postorder and $\mathrm{parent}(\mathrm{prev}) = \mathrm{cur}$ preserves the postorder invariant: the descendants of every supernode $s$ remain a contiguous index interval $[\mathrm{first\_desc}(s), s]$, and no external rows are added to $\mathrm{cur}$, so the largest number of external rows does not increase.
+\end{proposition}
+\begin{proof}
+Because $\mathrm{prev}$ is the rightmost direct child of $\mathrm{cur}$ in postorder, the contiguous descendant intervals of $\mathrm{cur}$'s children partition $[\mathrm{first\_desc}(\mathrm{cur}), \mathrm{cur}-1]$ with $[\mathrm{first\_desc}(\mathrm{prev}), \mathrm{prev}]$ directly adjacent to $\mathrm{cur}$. Merging $\mathrm{prev}$ into $\mathrm{cur}$ reassigns $\mathrm{prev}$'s children as rightmost children of $\mathrm{cur}$ without reordering any node outside the merged pair, preserving interval contiguity for all supernodes. Subset inclusion $\mathcal{L}_{\mathrm{prev}} \setminus \mathrm{cols}(\mathrm{cur}) \subseteq \mathcal{L}_{\mathrm{cur}}$ guarantees $\mathcal{L}_{\mathrm{merged}} = \mathcal{L}_{\mathrm{cur}}$, hence zero new external rows.
+\end{proof}
+
+Table~\ref{tab:supernodes} compares amalgamation policies. On \code{78484\_epigrids}, 95.1\% of supernodes have width 1, but they account for only 7.0\% of the factorization work. Subset amalgamation places the other 93.0\% in supernodes of width at least 2, where the symmetric rank-$k$ (SYRK) kernels apply, with 3.4\% more blocks and no growth of the largest front.
+Merging by row union, as relaxed supernodal codes do~\cite{ashcraft1989relaxed,chen2008cholmod}, increases the work by $3.1\times$ to $15.1\times$ on these four grids with the thresholds shown. We tested one set of union thresholds in our own code, not \code{CHOLMOD} itself.
+
+\begin{table}[t]
+\centering
+\caption{Subset-only versus relaxed union supernode amalgamation across four flagship PGLib grids (symbolic analysis; work in millions of $4\times 4$ block updates).}
+\label{tab:supernodes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Grid ($n_b$) & Amalgamation Policy & Blocks & $\max D$ & $\max W$ & $w\ge 2$ SNs & Work (M) & SYRK \% \\
+\midrule
+\code{6495\_rte} (6{,}495) & Subset ($r\ge 8$, div 12) & 21{,}464 & 27 & 20 & 161 & 0.050 & 61.7\% \\
+ & Relaxed union ($r\ge 4$, div 6) & 75{,}346 & 55 & 32 & 252 & 0.753 ($15.1\times$) & 37.2\% \\
+\code{20758\_epigrids} & Subset ($r\ge 8$, div 12) & 121{,}450 & 73 & 30 & 884 & 0.794 & 87.8\% \\
+ & Relaxed union ($r\ge 4$, div 6) & 326{,}182 & 89 & 32 & 1{,}673 & 3.714 ($4.68\times$) & 83.7\% \\
+\code{30000\_goc} & Subset ($r\ge 8$, div 12) & 125{,}563 & 59 & 32 & 649 & 0.743 & 88.3\% \\
+ & Relaxed union ($r\ge 4$, div 6) & 439{,}473 & 73 & 32 & 1{,}396 & 4.974 ($6.69\times$) & 67.4\% \\
+\code{78484\_epigrids} & Subset ($r\ge 8$, div 12) & 521{,}976 & 91 & 47 & 3{,}404 & 5.297 & 93.0\% \\
+ & Relaxed subset ($r\ge 4$, div 6) & 600{,}822 & 91 & 47 & 9{,}898 & 5.709 ($1.08\times$) & 87.1\% \\
+ & Relaxed union ($r\ge 4$, div 6) & 1{,}278{,}201 & 96 & 47 & 6{,}493 & 16.495 ($3.11\times$) & 88.0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Block \texorpdfstring{$4\times 4$}{4x4} Pivots, SIMD Kernels and Threading}
+\label{sec:pivots_simd}
+
+Inside the block $LDL^\top$ factorization, each diagonal block $D_k = \begin{pmatrix} H & J \\ J^\top & C \end{pmatrix} \in \R^{4\times 4}$ is inverted explicitly. At a point satisfying second-order conditions, every eliminated block should have inertia $(2+, 2-)$, and by Sylvester's law the inertia of $K$ is the sum over blocks.
+
+\paragraph{Pivot kernels.}
+While local inertia control is active, and always in recovery mode, each block is factorized by a complete-pivoting $4\times 4$ Bunch-Parlett routine~\cite{bunch1971parlett,bunch1977kaufman} with threshold $\alpha = 0.5$. It accepts a $1\times 1$ pivot when the largest diagonal entry is at least half the largest off-diagonal entry, and otherwise uses a $2\times 2$ pivot, normalized by its off-diagonal entry to $\begin{pmatrix} u & 1 \\ 1 & v \end{pmatrix}$. In that case $|u|, |v| < 0.5$, so $uv - 1 < -0.75$ and the pivot contributes exactly one negative eigenvalue, without a sign decision on a small number.
+If a block has more than two negative eigenvalues, its primal diagonal is perturbed in increasing steps until the inertia is correct. The perturbation is scaled by the equilibration factors, so that strongly scaled coordinates are actually affected.
+While inertia control is inactive, blocks are inverted by Gaussian elimination with scaled partial pivoting and inertia is not checked.
+
+\paragraph{A faster kernel that we removed.}
+\code{v9} first tried a $2\times 2$ block Schur complement, with $T = H^{-1} J$, $S = C - J^\top T$ and leading inverse block $B_{00} = H^{-1} + T S^{-1} T^\top$. It has two defects:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item On buses without generators (85\% to 93\% of buses), $C = -\delta_d I \approx 0$ before updates. For $C = 0$ and nonsingular $J$, $T S^{-1} T^\top = -H^{-1}$, so $B_{00}$ is identically zero and is computed as the difference of two equal large terms, which loses 11 to 14 digits when $H$ is anisotropic.
+  \item Updates from descendants can make diagonal entries of $C$ positive. With loose determinant guards, constructed matrices with inertia $(3+,1-)$ were accepted as $(2+,2-)$.
+\end{enumerate}
+We observed no wrong inertia on 8.5 million pivots from PGLib solves, but pivot residuals reached $1.3\times 10^{-4}$ and triggered extra refinement solves. \code{1.0.0} does not contain this kernel: Bunch-Parlett is the primary routine, not a fallback.
+
+\paragraph{Kernels and threading.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \emph{Untransposed $L$ and SYRK kernel.} The factor blocks $L_{ik} = A_{ik} D_k^{-1}$ are stored untransposed, so the backward update $b_k \leftarrow b_k - L_{ik}^\top x_i$ uses four contiguous fused multiply-add instructions without shuffles. For supernodes with $w \ge 2$ and at least 6 external rows, updates use a row-major lower-triangle SYRK kernel. Kernels exist for \code{AVX-512F+DQ+FMA}, \code{AVX2+FMA} and portable scalar Rust, and are selected at compile time.
+  \item \emph{Sparse equilibration and iterative refinement.} When $\max_i |K_{ii}| > 10^7$, diagonal equilibration scales the original blocks before they are scattered into the factor array, and up to two steps of iterative refinement run when residuals or step norms exceed set limits. Branch trigonometry uses an 8-wide sine and cosine routine built on \code{fdlibm} polynomials~\cite{fdlibm1993} on AVX-512 builds, with an error below $10^{-15}$ relative to the standard library.
+  \item \emph{Disjoint-subtree parallelism.} The supernode elimination tree is split into independent subtrees below a trunk (114 subtrees and 40 trunk supernodes on \code{78484\_epigrids}). By Proposition~\ref{prop:contiguity} each subtree owns a contiguous index range, so threads factorize subtrees concurrently and write updates to trunk blocks into private buffers. Workers take subtrees in descending order of work, and the buffers are merged in a fixed postorder. The merge order is thus independent of scheduling, but results still differ in the last digits between thread counts, and on hard cases so does the iteration count (Section~\ref{sec:nominal}). A single solve reaches \vDecThreads{} on 8 threads on \code{78484\_epigrids} (\vDecThreadEff{} efficiency), limited by the sequential trunk and by memory bandwidth in the triangular solves. Independent contingency solves scale better (Section~\ref{sec:rte_n1}).
+\end{itemize}
+
+% ============================================================================
+\section{Interior-Point Iteration}
+\label{sec:ipm}
+% ============================================================================
+
+\subsection{Initialization}
+\label{sec:init}
+
+Off-nominal tap ratios and phase shifts make a flat start ($V_i = 1$, $\theta_i = 0$) poor on many grids.
+\code{native-opf} solves two weighted least-squares problems for the initial voltage and angle profiles. They share one sparse symmetric positive-definite matrix, $(L_w + I)[x_V, x_\theta] = [r_V, r_\theta]$, with edge weights $w_e = G_{ft,e}^2 + B_{ft,e}^2$ and right-hand sides built from $\ln \tau_e$ and $\phi_e$.
+Inside the solver, both right-hand sides are solved with the existing supernodal plan, in about 14\,ms on \code{78484\_epigrids}. A standalone left-looking scalar $LDL^\top$ routine~\cite{davis2005ldl,davis2006direct} provides the same start without a plan and agrees with it to $3\times 10^{-12}$ on \code{6495\_rte}. If the factorization is not positive definite or not finite, the solver uses the flat start.
+
+\subsection{Predictor-Corrector Steps and One-Sided Centrality Corrections}
+\label{sec:mcc}
+
+A monotone barrier update ($\tau = 0.15 \mu$), used by our earlier solver \code{v8}, exhausts a budget of 240 iterations on several PGLib files. \code{1.0.0} uses Mehrotra predictor-corrector steps~\cite{mehrotra1992ipm} with a variant of Gondzio's multiple centrality corrections (MCC)~\cite{gondzio1996mcc}, which Torres and Quintana~\cite{torres2001mcc} applied to OPF.
+Standard MCC moves complementarity products into a box $[\beta_{\min} \tau, \beta_{\max} \tau]$, with positive corrections for small products and negative corrections for large ones.
+
+On \code{6495\_rte}, a development version with two-sided corrections failed. Around iterations 40 to 49, negative corrections reduced the average complementarity $\mu$ from $1.8\times 10^{-6}$ to $10^{-13}$ while the primal and dual error was still between $6.3\times 10^{-2}$ and $3.3\times 10^{-3}$. Step lengths then fell to nearly zero, and the solve ended in recovery mode after 240 cold and 182 recovery iterations.
+Keeping only the nonnegative corrections ($\beta_{\max} = +\infty$, $\Delta \tau \ge 0$) avoids this. \code{1.0.0} solves the case in 48 iterations. This is an observation on specific grids, not a convergence result.
+
+Given the Mehrotra corrector direction $(\Delta x, \Delta s, \Delta z)$ and maximum fraction-to-boundary step lengths $(\alpha_p, \alpha_d)$ with $\alpha_{\min} = \min(\alpha_p, \alpha_d)$, we probe enlarged step lengths $\tilde{\alpha}_p = \min(\alpha_p + \delta_\alpha, 1)$ and $\tilde{\alpha}_d = \min(\alpha_d + \delta_\alpha, 1)$.
+For every complementarity pair $(s_j, z_j)$, we evaluate the trial values $\tilde{s}_j = s_j + \tilde{\alpha}_p \Delta s_j$ and $\tilde{z}_j = z_j + \tilde{\alpha}_d \Delta z_j$ and set
+\begin{equation}
+\label{eq:onesided_mcc}
+  v_j^{\text{eff}} =
+  \begin{cases}
+    -\tilde{s}_j \tilde{z}_j, & \tilde{s}_j \le 0 \text{ and } \tilde{z}_j \le 0, \\
+    \tilde{s}_j \tilde{z}_j, & \text{otherwise,}
+  \end{cases}
+  \qquad
+  \Delta \tau_j = \min\!\Bigl(\max\bigl(\beta_{\min} \tau_{\text{base}} - v_j^{\text{eff}},\; 0\bigr),\; \Delta\tau_{\max}\Bigr) \ge 0,
+\end{equation}
+with $\beta_{\min} = 0.1$.
+The first case of~\eqref{eq:onesided_mcc} matters because two negative trial values have a positive product, which would otherwise be mistaken for a well-centered pair.
+The correction is attempted when $0.02 < \alpha_{\min} < 0.80$. It reuses the existing factors and is accepted if the smaller step length grows by more than $0.025$.
+
+\subsection{Inertia Control, Recovery Mode and Recentering}
+\label{sec:inertia_recovery}
+
+Algorithm~\ref{alg:ipm} summarizes the outer interior-point loop.
+Local inertia control is off at the start, which avoids unnecessary regularization. It is switched on when the residual stops decreasing over a window of 15 iterations, or grows more than 200-fold in the first iterations, and is switched off once the residual is below $10^{-2}$ and step lengths have recovered.
+To keep $\mu$ from shrinking much faster than the feasibility error, the centering target has a floor proportional to the error while $\text{err} > 5\times 10^{-2}$ and $\mu \ll \text{err}$.
+
+\begin{algorithm}[t]
+\caption{Eliminated $4 n_b$ Bus-Block Interior-Point Iteration (\code{native-opf 1.0.0})}
+\label{alg:ipm}
+\begin{algorithmic}[1]
+\Require Network \code{Plan} (static ordering and supernodes), demand $(P_d, Q_d)$, mode $\in \{\text{Cold}, \text{Recovery}\}$.
+\State Initialize $(V, \theta)$ from the least-squares start; push slacks into the interior.
+\For{$k = 0, 1, \dots, k_{\max}-1$}
+  \State Compute KKT residual $\text{err}_k$ and average complementarity $\mu_k$.
+  \If{$\text{err}_k \le \text{tol}$} \Return converged iterate. \EndIf
+  \If{$\text{mode} = \text{Recovery}$}
+    \State Set monotone target $\tau_{\text{base}} = \max(0.45\,\mu_k,\, 10^{-13})$ and assemble $K, b(\tau_{\text{base}})$.
+    \State Factor $K = P L D L^\top P^\top$ with local $(2+,2-)$ inertia; solve $K \Delta y = b(\tau_{\text{base}})$ (one backsolve).
+    \State Run gated iterative refinement if equilibrated and ($\text{err}_k < 10^{-2}$ or $\|\Delta x\|_\infty > 2.5$ or $\alpha_{k-1} < 0.1$).
+  \Else
+    \State Assemble affine system $K, b(0)$; factor $K$ (local inertia control if active) and solve $K \Delta y_{\text{aff}} = b(0)$.
+    \State Compute affine step $(\alpha_p^{\text{aff}}, \alpha_d^{\text{aff}})$, $\mu_{\text{aff}}$, Mehrotra $\sigma = (\mu_{\text{aff}}/\mu_k)^3$ with floor clamp, and $\tau_{\text{base}}$.
+    \State Build Mehrotra corrector RHS $b_{\text{cor}}$; solve $K \Delta y = b_{\text{cor}}$ (with refinement if needed).
+    \If{$0.02 < \alpha_{\min} < 0.80$}
+      \State Apply the one-sided correction~\eqref{eq:onesided_mcc}; accept on step gain.
+    \EndIf
+    \State If trailing-window minimum stalls under sustained inertia, switch to Recovery.
+  \EndIf
+  \State Apply fraction-to-boundary and primal trust cap; advance $(V, \theta, p, q, \lambda, \mu, \nu, z)$.
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Recovery mode.}
+If a cold solve stalls while inertia control is active, or exhausts its budget, the solver restarts in a monotone mode with $\tau_{\text{base}} = 0.45\,\mu$, global inertia checks and primal regularization. This mode does not use the affine predictor, so the right-hand side is assembled directly at $\tau_{\text{base}}$ and each iteration needs one triangular solve instead of two.
+\code{1.0.0} does not need it on any nominal PGLib file. \code{30000\_goc}, which needed 114 recovery iterations after a failed cold solve in \code{v8}, converges in 83 cold iterations. Across the other test sets it produced one accepted solution, an outage of \code{6495\_rte} (Section~\ref{sec:rte_n1}).
+
+\paragraph{Recentering safeguard.}
+If the largest active-power multiplier exceeds 1{,}000 times the median, the solver runs up to 64 further iterations from a contracted angle profile and keeps the cheaper of the two verified points. The test is a ratio and does not depend on the cost scale. It triggers on three nominal files. A second trigger based on angle multipliers, present in \code{v9}, was removed (Section~\ref{sec:worse}).
+
+% ============================================================================
+\section{Experimental Protocol and Same-Host Results}
+\label{sec:experiments}
+% ============================================================================
+
+\subsection{Protocol, Baselines and Timing Boundaries}
+\label{sec:fairness}
+
+All measurements in this section ran on one workstation: \cpuModel, 64\,GB DDR5 RAM and \gpuModel, under Windows~11 (\code{rustc~\rustcVer}, \code{numpy~\numpyVer}).
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Repeats.} On the six flagship grids each arm ran \benchRepeats{} times per grid, with the arm order reversed between repeats. Table~\ref{tab:flagship} reports \benchStatistic. \benchSessionNote{} \benchPinningNote{} In earlier runs on this machine, the same binary and input drifted by 25\% to 41\% between sessions, which bounds how finely ratios should be read. \benchSpreadNote
+  \item \textbf{Nominal and panel sweeps.} These are single paired passes in which \code{v8}, \code{1.0.0-1T} and \code{1.0.0-8T} run on each file in turn.
+  \item \textbf{Timing boundary.} \code{1.0.0} times are end to end from parsed arrays: ordering, symbolic plan, initialization, all solve attempts and the internal check. Baseline times are the corresponding wall times including model construction. For \code{MadNLP}, garbage collection and GPU memory reclamation run outside the timer, and each grid is solved once beforehand so that compilation and first-use costs are excluded. \code{MadNLP} runs in a separate Julia process, which adds 14 to 155\,ms of data exchange to its wall time.
+  \item \textbf{Same feasible set.} Non-slack angles are unbounded in every arm and in both external checks. The one exception is the \code{cuDSS} time quoted for \code{30000\_goc}, discussed in Section~\ref{sec:flagship}.
+  \item \textbf{\code{IPOPT~\ipoptVer{} + HSL MA27}.} This arm uses the non-lifted $(V,\theta,p,q)$ formulation with compiled Rust callbacks and \code{MC19} scaling, on one thread. \code{mu\_strategy} is \code{monotone}, except on \code{20758\_epigrids}, where monotone runs timed out in tuning. The complementarity tolerance is $10^{-10}$ to $10^{-11}$, because looser settings failed the external check in tuning runs. The wall limit is 60\,s below 20{,}000 buses, 180\,s on \code{78484\_epigrids} and 120\,s on the other three grids.
+  \item \textbf{\code{MadNLP~\madnlpVer{}}.} Both \code{MadNLP} arms use the lifted \code{ExaModelsPower~\exapowerVer} formulation at $\text{tol}=10^{-8}$. The \code{MA27} arm uses the augmented system with the quality-function barrier rule (monotone on \code{78484\_epigrids}). The \code{cuDSS~\cudssVer} arm uses the condensed system on the RTX~3070. We also report \code{cuDSS} at $\text{tol}=10^{-6}$, the setting of~\cite{pacaud2026condensed}.
+  \item \textbf{Acceptance.} A solve counts only if both external checks pass at $10^{-5}$ (Section~\ref{sec:verification}). At $\text{tol}=10^{-6}$, \code{MadNLP+cuDSS} reports success but its residuals of $1.8\times 10^{-5}$ to $6.8\times 10^{-5}$ exceed that threshold, so this column is a timing reference and not a verified result.
+\end{enumerate}
+\code{MadNLP+PardisoMKL} and \code{MadNLP} warm starts are excluded because our wrappers for them were defective (Appendix~\ref{app:pardiso}).
+
+\paragraph{Earlier baseline timings.}
+Tuning runs in earlier sessions, with other options, recorded some shorter verified baseline times than Table~\ref{tab:flagship}: 1.65\,s for \code{IPOPT+MA27} on \code{6495\_rte} and 103.3\,s on \code{78484\_epigrids}, 7.62\,s for \code{MadNLP+MA27} on \code{20758\_epigrids} ($\text{tol}=10^{-7}$), and 3.93\,s and 2.28\,s for \code{MadNLP+cuDSS} on \code{13659\_pegase} and \code{20758\_epigrids}. The \code{MadNLP} values among these exclude inter-process transfer. Using them would lower the affected ratios but would not change the ranking on any grid.
+
+\subsection{PGLib-OPF v23.07 Nominal Corpus (198 Files)}
+\label{sec:nominal}
+
+Table~\ref{tab:nominal} covers all 198 files (66 typical, 66 API, 66 SAD).
+\vNominalConv{} solves pass both external checks, with maximum residual \vNominalMaxKkt{} on 8 threads and \vNominalMaxKktOneT{} on one.
+No file needs the recovery mode (\vNominalRecoveries{} of 198, against 6 for \code{v8}). Three API files (\code{3970\_goc}, \code{4020\_goc} and \code{10192\_epigrids}) trigger the recentering safeguard of Section~\ref{sec:inertia_recovery}.
+Total time is \vNominalWallEightT\,s on 8 threads and \vNominalWallOneT\,s on one, against \vNomAllVEight\,s for our earlier single-threaded solver \code{v8}.
+Threading helps only on large grids: 8 threads are slower than one on \vDecSlowerEightT{} of the 198 files.
+
+Results are not bitwise identical across thread counts. On seven files the iteration count differs between 1 and 8 threads, by as much as 125 against 91 on \code{30000\_goc\_\_sad}, and final costs agree to a relative difference of $5.3\times 10^{-6}$ or better.
+
+\begin{table}[t]
+\centering
+\caption{PGLib-OPF v23.07 nominal corpus: total wall time and speedup over the earlier single-threaded solver \code{v8}, by network size. Single paired pass, all solves verified.}
+\label{tab:nominal}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Network size & Files & \code{v8-1T} (s) & \code{1.0.0-1T} (s) & Speedup (1T) & \code{1.0.0-8T} (s) & Speedup (8T) \\
+\midrule
+$n_b < 1{,}000$ & \vNomTierSmallFiles & \vNomTierSmallVEight & \vNomTierSmallOneT & \vNomTierSmallSpdOneT & \vNomTierSmallEightT & \vNomTierSmallSpdEightT \\
+$1{,}000 \le n_b < 5{,}000$ & \vNomTierMedFiles & \vNomTierMedVEight & \vNomTierMedOneT & \vNomTierMedSpdOneT & \vNomTierMedEightT & \vNomTierMedSpdEightT \\
+$5{,}000 \le n_b < 15{,}000$ & \vNomTierLargeFiles & \vNomTierLargeVEight & \vNomTierLargeOneT & \vNomTierLargeSpdOneT & \vNomTierLargeEightT & \vNomTierLargeSpdEightT \\
+$n_b \ge 15{,}000$ & \vNomTierXlFiles & \vNomTierXlVEight & \vNomTierXlOneT & \vNomTierXlSpdOneT & \vNomTierXlEightT & \vNomTierXlSpdEightT \\
+\midrule
+All files & 198 & \vNomAllVEight & \vNominalWallOneT & \vNomAllSpdOneT & \vNominalWallEightT & \vNomAllSpdEightT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cases Where \texorpdfstring{\code{1.0.0}}{1.0.0} Returns a Higher Cost}
+\label{sec:worse}
+
+AC-OPF is non-convex, and different solvers can stop at different first-order points. An earlier release candidate stopped at a saddle point on \code{9241\_pegase\_\_api} (\$7{,}069{,}668.74, +0.0254\% above \code{v8}) and on \code{13659\_pegase\_\_api} (\$9{,}385{,}896.32); adding a post-convergence unshifted Bunch-Parlett inertia check ($\rho_{\text{check}}=5\times 10^{-4}$) with monotone global-inertia saddle escape resolved both (\$7{,}067{,}870.02 and \$9{,}385{,}711.45, leaving a largest positive cost increase over \code{v8} of 0.00014\% across all 198 nominal files). One stressed panel case still goes against the solver:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item On \code{1888\_rte\_\_sad} at load scale 1.03, cold start returns a cost 0.069\% higher than \code{IPOPT} (\$1{,}484{,}301.55 against \$1{,}483{,}276.80). An angle-triggered recentering rule in \code{v9} reached the lower cost on this case. We removed that rule because it had been fitted to this one case and added work elsewhere.
+\end{itemize}
+This case comes from four development panels of 22 PGLib files, each requested at load scales 1.0, 1.015 and 1.03 with cold and warm starts (528 requests). The solver accepts 396 of these. The other 132 were also rejected by \code{v8} and by archived \code{IPOPT} runs. Among the 396, no other request exceeds the \code{IPOPT} cost by more than 0.0004\%. In the other direction, our solver is 3.3\% below \code{IPOPT} on \code{179\_goc\_\_sad}.
+
+\subsection{Flagship Same-Host Comparison}
+\label{sec:flagship}
+
+Table~\ref{tab:flagship} compares \code{1.0.0} with the three baseline stacks on six PGLib grids. The grid \code{78484\_epigrids} is an entirely synthetic network from the Texas A\&M EPIGRIDS project that covers the footprint of the US Eastern Interconnection without modeling actual lines. Its name gives 78{,}484 buses, of which 78{,}478 are active after isolated buses are removed.
+
+\begin{table}[t]
+\centering
+\caption{Same-host comparison: \benchStatistic{} wall time in seconds, iterations in parentheses. The $\text{tol}=10^{-6}$ column fails the external $10^{-5}$ cost-normalized check on every grid and is shown for reference. The last column gives the \code{1.0.0-8T} speedup over \code{IPOPT+MA27} and over verified \code{MadNLP+cuDSS}.}
+\label{tab:flagship}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Grid (active buses) & \code{1.0.0-8T} & \code{1.0.0-1T} & \code{IPOPT+MA27} & \code{MadNLP+MA27} & \code{MadNLP+cuDSS} & \code{cuDSS} & Speedup vs \\
+ & (CPU) & (CPU) & (CPU, 1T) & (CPU) & (RTX 3070) & $\text{tol}=10^{-6}$ & \code{IPOPT} / \code{cuDSS} \\
+\midrule
+\code{6495\_rte} (6{,}495) & \vFlagRteEightT{} (\vFlagRteIter) & \vFlagRteOneT & \vFlagRteIpopt{} (\vFlagRteIpoptIter) & \vFlagRteMnMa{} (\vFlagRteMnMaIter) & \vFlagRteCudssVer{} (\vFlagRteCudssVerIter) & \vFlagRteCudssSix & \vFlagRteSpdIpopt{} / \vFlagRteSpdCudss \\
+\code{13659\_pegase} (13{,}659) & \vFlagPegEightT{} (\vFlagPegIter) & \vFlagPegOneT & \vFlagPegIpopt{} (\vFlagPegIpoptIter) & \vFlagPegMnMa{} (\vFlagPegMnMaIter) & \vFlagPegCudssVer{} (\vFlagPegCudssVerIter) & \vFlagPegCudssSix & \vFlagPegSpdIpopt{} / \vFlagPegSpdCudss \\
+\code{20758\_epigrids} (20{,}758) & \vFlagEpiTwoEightT{} (\vFlagEpiTwoIter) & \vFlagEpiTwoOneT & \vFlagEpiTwoIpopt{} (\vFlagEpiTwoIpoptIter)$^{a}$ & \vFlagEpiTwoMnMa{} (\vFlagEpiTwoMnMaIter) & \vFlagEpiTwoCudssVer{} (\vFlagEpiTwoCudssVerIter) & \vFlagEpiTwoCudssSix & \vFlagEpiTwoSpdIpopt$^{a}$ / \vFlagEpiTwoSpdCudss \\
+\code{24464\_goc\_\_sad} (24{,}464) & \vFlagGocTwoSadEightT{} (\vFlagGocTwoSadIter) & \vFlagGocTwoSadOneT & \vFlagGocTwoSadIpopt{} (\vFlagGocTwoSadIpoptIter) & \vFlagGocTwoSadMnMa{} (\vFlagGocTwoSadMnMaIter) & \vFlagGocTwoSadCudssVer{} (\vFlagGocTwoSadCudssVerIter) & \vFlagGocTwoSadCudssSix & \vFlagGocTwoSadSpdIpopt{} / \vFlagGocTwoSadSpdCudss \\
+\code{30000\_goc} (30{,}000) & \vFlagGocThreeEightT{} (\vFlagGocThreeIter) & \vFlagGocThreeOneT & timeout$^{b}$ & \vFlagGocThreeMnMa{} (\vFlagGocThreeMnMaIter) & \vFlagGocThreeCudssVer{} (\vFlagGocThreeCudssVerIter)$^{c}$ & \vFlagGocThreeCudssCleanSix$^{d}$ & n/a$^{b}$ / \vFlagGocThreeSpdCudss$^{c}$ \\
+\code{78484\_epigrids} (78{,}478) & \vFlagEpiSevEightT{} (\vFlagEpiSevIter) & \vFlagEpiSevOneT & \vFlagEpiSevIpopt{} (\vFlagEpiSevIpoptIter) & \vFlagEpiSevMnMa{} (\vFlagEpiSevMnMaIter) & \vFlagEpiSevCudssVer{} (\vFlagEpiSevCudssVerIter) & \vFlagEpiSevCudssSix & \vFlagEpiSevSpdIpopt{} / \vFlagEpiSevSpdCudss \\
+\bottomrule
+\end{tabular}}
+\\[3pt]
+{\raggedright\scriptsize
+$^{a}$ \code{IPOPT} converges to a different first-order point with 0.82\% higher cost (\$2{,}640{,}136.04 against \$2{,}618{,}635.69), so this ratio compares times to different solutions.
+$^{b}$ \code{IPOPT} status $-5$: the 120\,s wall limit was reached in both runs (212 and 214 iterations). This is a timeout, not evidence that \code{IPOPT} cannot solve the case.
+$^{c}$ Time from an earlier session, in which both runs reached the same cost as \code{1.0.0} (see text).
+$^{d}$ Current configuration. One of the two runs reached the iteration limit.\par}
+\end{table}
+
+\paragraph{\code{MadNLP+cuDSS} on \code{30000\_goc}.}
+The outcome depends on the configuration. In an earlier session, with a $[-\pi,\pi]$ angle box that is inactive at this optimum, both runs converged to the cost found by \code{1.0.0} (\$1{,}142{,}331.73) in 11.49\,s and 10.44\,s, a mean of \vFlagGocThreeCudssVer\,s.
+With the box removed, as in the rest of the table, one run converged to a point costing 30.2\% more (\$1{,}487{,}014.17) and the other reached the iteration limit, for a mean of \vFlagGocThreeCudssClean\,s.
+We use the earlier, faster and lower-cost result for the ratio of \vFlagGocThreeSpdCudss{}. Its timer included garbage collection, which slightly favors \code{1.0.0}.
+With that value, the six-grid totals are \twodec{\vFlagSumEightT}\,s for \code{1.0.0-8T}, \twodec{\vFlagSumOneT}\,s for \code{1.0.0-1T} and \twodec{\vFlagSumCudssVer}\,s for \code{MadNLP+cuDSS}, a ratio of \vSumSpdCudssBest{} for 8 threads.
+
+\paragraph{\code{IPOPT} on \code{30000\_goc}.}
+Pacaud et al.~\cite{pacaud2026condensed} report 50.4\,s for \code{Ipopt} with \code{MA27} on this grid on an EPYC~7443, so the case is solvable with this solver pair. Their setup uses the lifted \code{ExaModels} formulation and $\text{tol}=10^{-6}$; ours uses the non-lifted formulation, a tighter complementarity tolerance and a different starting point. We have not determined which of these differences causes the timeout, and we report no speedup for this cell.
+
+\paragraph{Summary.}
+\code{1.0.0-8T} is faster than every baseline on every grid. Verified \code{MadNLP+cuDSS} comes closest on \code{78484\_epigrids}, at \vFlagEpiSevSpdCudss{} the \code{1.0.0-8T} time (\vSpeedupEpigridsCudssSix{} at $\text{tol}=10^{-6}$).
+Against \code{MadNLP+MA27} the ratio ranges from \vFlagRteSpdMnMa{} on \code{6495\_rte} to \vFlagPegSpdMnMa{} on \code{13659\_pegase}, the latter with the spread noted in Section~\ref{sec:fairness}.
+On one thread, \code{1.0.0} is \vSpeedupOneTIpoptRange{} faster than \code{IPOPT+MA27} on the five grids that \code{IPOPT} solved.
+\code{MadNLP+cuDSS} ran \code{78484\_epigrids} with about 3\,GB of the 8\,GB of GPU memory free, so memory was not the limit.
+
+\subsection{Where the Difference Comes From}
+\label{sec:decomposition}
+
+Table~\ref{tab:decomposition} splits the \code{78484\_epigrids} gap between \code{1.0.0-8T} and \code{IPOPT+MA27} into four factors. Both solvers use the same variables $(V,\theta,p,q)$, so the lifted branch-flow formulation plays no role in this comparison.
+The SIMD factor comes from a separate pinned session with five repeats, in which the same source was compiled for \code{x86-64} (scalar kernels), \code{x86-64-v3} (AVX2 and FMA) and the native CPU (AVX-512). Iteration counts and costs are the same for all three builds.
+
+\begin{table}[t]
+\centering
+\caption{Decomposition of the \code{78484\_epigrids} gap between \code{IPOPT+MA27} and \code{1.0.0-8T}. Time per iteration is end-to-end wall time divided by iterations.}
+\label{tab:decomposition}
+\footnotesize
+\begin{tabular}{@{}lp{8.2cm}r@{}}
+\toprule
+Factor & Measurement & Effect \\
+\midrule
+Interior-point algorithm & \vFlagEpiSevIpoptIter{} against \vFlagEpiSevIter{} iterations & \vDecIterRatio \\
+Elimination and static block factorization & \vDecMsIpopt\,ms against \vDecMsScalar\,ms per iteration, 1 thread, scalar build of \code{1.0.0} & \vDecMsScalarRatio \\
+SIMD & \vIsaScalarOneT\,s scalar against \vIsaAvxFiveOneT\,s AVX-512, 1 thread, median of 5 & \vDecSimd \\
+Threading & \vFlagEpiSevOneT\,s on 1 thread against \vFlagEpiSevEightT\,s on 8 (\vDecThreadEff{} parallel efficiency) & \vDecThreads \\
+\midrule
+All factors, measured directly & \vFlagEpiSevIpopt\,s against \vFlagEpiSevEightT\,s & \vFlagEpiSevSpdIpopt \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The product of the four factors is close to the directly measured ratio but not equal to it, because the SIMD factor was measured in another session.
+On one thread and without SIMD, \code{1.0.0} is still \tms{\vFlagEpiSevIpopt/\vIsaScalarOneT} faster than \code{IPOPT+MA27} on this grid.
+The SIMD factor depends on the grid: on \code{6495\_rte}, \code{13659\_pegase} and \code{30000\_goc} the scalar build takes $1.5\times$, $1.5\times$ and $1.9\times$ the one-thread time of the AVX2 build.
+On \code{78484\_epigrids}, AVX-512 brings no measurable gain over AVX2: \vIsaAvxFiveOneT\,s against \vIsaAvxTwoOneT\,s on one thread and \vIsaAvxFiveEightT\,s against \vIsaAvxTwoEightT\,s on eight.
+On the other three grids the AVX-512 build was slower than the AVX2 build in this session, by $1.1\times$ to $1.2\times$ on one thread and $1.3\times$ to $1.8\times$ on eight.
+The three builds were timed one after another, not interleaved, and in an earlier run of the same script AVX-512 was the faster build on \code{30000\_goc}. We therefore draw no conclusion on which of the two is faster. All other \code{1.0.0} times in this paper use the native AVX-512 build.
+We cannot split the second factor further. That would need the $4n_b$ system factorized with a general sparse solver, or \code{MA27} replaced inside \code{IPOPT}.
+We also have no \code{IPOPT+MA27} run with the lifted model on this host, so we make no statement about the cost of lifting.
+
+Tolerance does not explain the gap to \code{MadNLP+cuDSS}. At $\text{tol}=10^{-6}$ that stack still takes \vSpeedupEpigridsCudssSix{} the time of \code{1.0.0-8T}, with a larger external residual.
+
+\subsection{Other Networks}
+\label{sec:unseen_ablation}
+
+\paragraph{PGLib networks outside the development panels.}
+Table~\ref{tab:unseen} reports cold starts on 14 PGLib networks that were not in the four development panels (30 to 13{,}659 buses), at load scales 0.97 and 1.02, in two arm orders (56 requests).
+\code{1.0.0} accepts 46 of 56 on both 1 and 8 threads. The other ten are five network and scale pairs, all at 1.02, that no arm solved. On the 46 common requests, its cost is at most 0.0004\% above that of \code{IPOPT}.
+
+The speedups are less controlled than those of Table~\ref{tab:flagship}. The baseline times come from an earlier session, with $[-\pi,\pi]$ angle boxes, less tuned options (for example $\text{tol}=10^{-9}$ for \code{MadNLP+MA27}) and garbage collection inside the \code{MadNLP} timer, all of which can favor \code{1.0.0}. The \code{1.0.0} runs were pinned to physical cores.
+This is also not a holdout in the strict sense, because all 14 networks belong to PGLib, whose nominal files we used throughout development.
+
+\begin{table}[t]
+\centering
+\caption{PGLib networks outside the development panels at load scales 0.97 and 1.02, cold starts. Speedups are medians over requests accepted by both solvers, with baseline times from an earlier session. GPU results are split by size because launch overhead dominates on small grids.}
+\label{tab:unseen}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Baseline & Size & Accepted & Median speedup (8T / 1T) & Requests not accepted \\
+\midrule
+\code{IPOPT + HSL MA27} & All & 46/56 & \vOopIpoptAll & 10 solved by no arm \\
+ & $\ge 9{,}500$ buses & 10/12 & \vOopIpoptLarge & 2 solved by no arm \\
+\code{MadNLP + HSL MA27} & All & 42/56 & \vOopMnMaAll & 10 solved by no arm, 4 iteration limit \\
+\code{MadNLP + cuDSS} & $\le 500$ buses & 16/20 & \vOopCudssSmall & 4 solved by no arm \\
+(RTX 3070) & $2{,}000$ to $6{,}500$ & 16/24 & \vOopCudssMid & 4 solved by no arm, 2 iteration limit, 2 above the KKT threshold \\
+ & $\ge 9{,}500$ buses & 8/12 & \vOopCudssLarge & 2 solved by no arm, 2 iteration limit \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The two \code{MadNLP+cuDSS} requests above the KKT threshold are on \code{4661\_sdet\_\_sad}. Appendix~\ref{app:sdet} explains the difference in scaling.
+
+\paragraph{Networks from outside PGLib.}
+After development we fetched 65 case files from the \code{MATPOWER} (60) and \code{PowerModels.jl} (5) repositories, at pinned commits. None is byte-identical to a PGLib file.
+Our parser rejects 28 of them, because they use unsupported features (HVDC lines, piecewise-linear or reactive costs, infinite generator limits, a number of reference buses other than one) or executable MATLAB syntax. It accepts 22 files as they are, and 15 more once text labels and stored solution columns, which are not part of the problem data, are removed.
+Of these 37 networks, 35 converge from a cold start on 1 and 8 threads without recovery mode and pass both external checks (maximum residual $9.5\times 10^{-7}$). \code{IPOPT} reports the other two, \code{case145} and \code{case1197}, as locally infeasible.
+Of the 35 networks, 18 have the same numbers of buses, generators and branches as a PGLib file and differ from it only in parameters, so they are not fully independent of the development data.
+Table~\ref{tab:holdout} gives times for six of the larger networks. Costs agree with \code{IPOPT} to within 0.0001\%, except on \code{13659pegase}, where the cost of \code{1.0.0} is 0.002\% higher.
+
+\begin{table}[t]
+\centering
+\caption{Networks from the MATPOWER repository, not used during development: wall time in seconds, iterations in parentheses, one run per arm.}
+\label{tab:holdout}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Network & Buses & \code{1.0.0-8T} & \code{1.0.0-1T} & \code{IPOPT+MA27} & Speedup (8T / 1T) \\
+\midrule
+\code{ACTIVSg2000} & 2{,}000 & 0.027 (24) & 0.031 & 0.64 (56) & $24.0\times$ / $20.5\times$ \\
+\code{6495rte} & 6{,}495 & 0.103 (35) & 0.103 & 1.61 (87) & $15.7\times$ / $15.6\times$ \\
+\code{ACTIVSg10k} & 10{,}000 & 0.070 (31) & 0.144 & 2.48 (66) & $35.6\times$ / $17.2\times$ \\
+\code{13659pegase} & 13{,}659 & 0.113 (42) & 0.202 & 7.67 (125)$^{a}$ & $68.1\times$ / $37.9\times$ \\
+\code{ACTIVSg25k} & 25{,}000 & 0.250 (39) & 0.591 & 8.76 (90) & $35.0\times$ / $14.8\times$ \\
+\code{ACTIVSg70k} & 70{,}000 & 1.631 (57) & 3.392 & 41.75 (102) & $25.6\times$ / $12.3\times$ \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+{\raggedright\footnotesize $^{a}$ \code{IPOPT} stopped at its acceptable level after the monotone strategy failed. The point passes both external checks.\par}
+\end{table}
+
+\subsection{\texorpdfstring{$N-1$}{N-1} Screening on French RTE Networks}
+\label{sec:rte_n1}
+
+We screened single-line outages, each as an independent post-contingency AC-OPF with full redispatch (not a coupled security-constrained OPF), on \code{1888\_rte} (1{,}888 buses, 2{,}531 lines) and \code{6495\_rte} (6{,}495 buses, 9{,}019 lines).
+For each network we took the 100 most heavily loaded non-bridging lines, started from the intact-network solution and ran 8 single-threaded worker processes. Every converged outage passes both external checks on the modified network file.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{\code{1888\_rte}:} \vScrSmallConv{} outages converge, in \vScrSmallWall\,s (\vScrSmallRate{} outages/s). With the residual-gated barrier floor in recovery mode, outage 2106 (previously the sole case solved by \code{IPOPT+MA27} and missed by our solver) converges to \code{IPOPT}'s exact cost (\$1{,}436{,}317.71). Of the remaining two outages, \code{IPOPT} reports one as locally infeasible and neither solver resolves the other.
+  \item \textbf{\code{6495\_rte}:} \vScrLargeConv{} outages converge, in \vScrLargeWall\,s (\vScrLargeRate{} outages/s), with a speedup of \vScrLargeScale{} on 8 processes over the summed solve times. One of the 56 needed recovery mode.
+\end{itemize}
+The 44 unconverged \code{6495\_rte} outages are the same ones that \code{v9} failed to solve, and we examined them at that time. \code{IPOPT+MA27} solved none of them from warm, cold or restoration-phase starts, and reported 5 as locally infeasible. All 44 converge when thermal limits are removed. When all thermal ratings are raised by a uniform factor, 16 outages need more than 5\% and the other 28 need between 0.1\% and 4.7\%. This points to thermal infeasibility, but local solvers cannot certify it.
+These 44 outages used \vScrLargeWaste{} of the CPU time, because the solver has no early infeasibility detection and exhausts its iteration budget.
+
+% ============================================================================
+\section{Published Results on Other Machines}
+\label{sec:literature}
+% ============================================================================
+
+Table~\ref{tab:literature} collects published times for the large PGLib grids. They come from different CPUs, GPUs, formulations, tolerances and timing definitions, and should not be read as a controlled comparison. In particular, \cite{montoison2025madncl} reports solver time without model construction, whereas our times include ordering, setup and verification.
+Four points affect how the numbers can be used:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item The H100 results of Montoison et al.~\cite{montoison2025madncl} (Table~2) use $\text{tol}=10^{-8}$. Their \code{HyKKT} result on \code{24464\_goc} stops at an acceptable level (flag 2).
+  \item Shin et al.~\cite{shin2024gpu} use $\text{tol}=10^{-4}$, and their Table~II reports wall time for \code{MadNLP} but CPU time for \code{Ipopt}.
+  \item Table~I of Pacaud et al.~\cite{pacaud2025scopf} covers single-contingency feasibility problems with complementarity constraints, not single-period AC-OPF, and is not used here. For \code{KNITRO} we refer to Fig.~4 of~\cite{pacaud2026condensed} and Tables~18 and~35 of~\cite{kardos2018beltistos}.
+  \item On polar AC-OPF, published comparisons report \code{MA27} as competitive with or faster than \code{MA57}~\cite{tasseff2019pglib,pacaud2026condensed,montoison2025madncl}. We have no local \code{MA57} runs.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Published times for large PGLib grids on other machines (seconds, cold start, nominal files unless noted, iterations in parentheses). The first row repeats our same-host \code{1.0.0} times.}
+\label{tab:literature}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Solver and reference & Hardware & Formulation, tolerance & \code{13659} & \code{20758} & \code{24464} & \code{30000} & \code{78484} \\
+\midrule
+\code{native-opf 1.0.0} (8T / 1T), this work & Ryzen 7 9800X3D & $4 n_b$ polar, $10^{-6}$ & \vLitPeg & \vLitEpiTwo & \vLitGocTwoTyp{} (SAD \vLitGocTwoSad) & \vLitGocThree & \vLitEpiSev \\
+\code{MadNLP+cuDSS} (\code{LiftedKKT})~\cite{montoison2025madncl} Tbl.~2 & NVIDIA H100 80\,GB & Lifted, $10^{-8}$ & 1.89 (72) & FAIL & 3.03 (65) & 3.91 (153) & 10.10 (105) \\
+\code{MadNLP+cuDSS} (\code{HyKKT})~\cite{montoison2025madncl} Tbl.~2 & NVIDIA H100 80\,GB & Lifted, $10^{-8}$ & 1.75 (64) & 2.78 (55) & 20.39 (609, flag 2) & 5.92 (231) & FAIL \\
+\code{MadNLP+cuDSS} (\code{HyKKT/LiftedKKT})~\cite{pacaud2026condensed} Tbl.~3 & NVIDIA A100 80\,GB & Lifted, $10^{-6}$ & 2.57/3.03 & 3.26/4.18 & - & 10.46/8.46 & 16.23/26.01 \\
+\code{ExaModelsPower+cuDSS}~\cite{johnson2025examodelspower} Fig.~4 & Quadro GV100 & Lifted, $10^{-4}$ & \multicolumn{4}{c}{SGM10 (12 large): 3.42 ($10^{-4}$) / 22.22 ($10^{-8}$)} & 16.1 ($10^{-4}$) \\
+\code{MadNLP+cuSOLVER}~\cite{shin2024gpu} Tbl.~II & Quadro GV100 & Lifted, $10^{-4}$ & 5.36 (66) & - & 26.69 (80) & 16.79 (153) & - \\
+\code{MadNCL-K2r+cuDSS}~\cite{montoison2025madncl} Tbl.~2 & NVIDIA H100 80\,GB & Aug.~Lagrangian, $10^{-8}$ & 8.20 & 15.04 & 36.87 & 22.06 & 54.39 \\
+\code{BALADIN.m} (40 regions, \code{MA57})~\cite{dai2025baladin} Tbl.~IV & 2$\times$ EPYC 7402 (48c) & Rectangular, CasADi & 8.65 & 24.79 & 13.05 (18.6 SAD) & 27.05 & 80.35 \\
+\code{Ipopt+ExaModels+MA27}~\cite{pacaud2026condensed} Tbl.~3 & EPYC 7443 (1T) & Lifted, $10^{-6}$ & 9.14 & 15.83 & - & 50.43 & 198.54 \\
+\code{MadNLP+Panua Pardiso}~\cite{pacaud2026condensed} Tbl.~3 & EPYC 7443 (8T) & Lifted, $10^{-6}$ & 12.47 & 14.00 & - & 50.05 & 97.44 \\
+\code{CasADi+IPOPT+MA57}~\cite{dai2025baladin} Tbl.~IV & 2$\times$ EPYC 7402 (48c) & Rectangular & 45.94 & 21.69 & 34.17 & 63.38 & 199.05 \\
+\code{KNITRO 11/12+MA57}~\cite{kardos2018beltistos,pacaud2026condensed} & Xeon E7 / EPYC & Polar, $10^{-6}$ & 60--134 & ${\sim}$\code{Ipopt} & - & ${\sim}$\code{Ipopt} & 186--202 (70k) \\
+\code{PowerModels+Ipopt+MA27}~\cite{coffrin2018powermodels,babaeinejadsarookolaee2019pglib} & Dual Intel 2.1\,GHz & JuMP, v23.07 & 68 & 84 & 118 (208 SAD) & 269 & 1{,}039 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Published H100 times.}
+Taking the faster of the two H100 variants on each of the five grids, \code{1.0.0-8T} is \vSpdHhundred{} faster, with the smallest ratio on \code{78484\_epigrids} and the largest on \code{20758\_epigrids}.
+
+\paragraph{Our GPU baseline is a consumer card.}
+The same H100 numbers show what our RTX~3070 arm does and does not represent.
+At $\text{tol}=10^{-8}$, our card is \vRtxHhundredEpiSev{} slower than the H100 on \code{78484\_epigrids}, \vRtxHhundredPeg{} slower on \code{13659\_pegase} and \vRtxHhundredGoc{} slower on \code{30000\_goc}, depending on which of our two \code{30000\_goc} configurations is used. On \code{20758\_epigrids} the two are about equal.
+A datacenter GPU would therefore narrow the same-host GPU ratios of Table~\ref{tab:flagship} on several grids. The cross-machine numbers suggest it would not close them, but we have not run one.
+
+\paragraph{Other published CPU results.}
+\code{Gravity} with \code{Ipopt} and \code{MA27} takes 23.6\,s on \code{13659\_pegase} and 111.7\,s on \code{30000\_goc}~\cite{gopinath2022gravity}. \code{IPOPT} warm-started by a learned primal-dual prediction takes 10.32\,s and 15.66\,s on the same grids at $\text{tol}=10^{-4}$~\cite{park2024compact}.
+
+\paragraph{Gaps.}
+We found no public per-case times on these grids for \code{KNITRO~16}, for \code{MadNLP} with \code{cuDSS} on H200, B200 or GH200 GPUs, or for commercial energy-management software.
+
+% ============================================================================
+\section{Integration, Limitations and Planned Work}
+\label{sec:ecosystem}
+% ============================================================================
+
+\paragraph{Adapters.}
+The solver exposes a C ABI and has no runtime dependency outside the Rust standard library. The Python wrapper needs only \code{numpy}. Three single-file adapters exist:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \code{pandapower\_adapter.py} uses \code{pandapower}'s internal conversion and result functions, with the dual conversion of Table~\ref{tab:duals};
+  \item \code{pypowsybl\_adapter.py} reads PowSyBl networks through the bus view, including asymmetric two-winding transformers and three-winding transformers expanded to a star bus;
+  \item \code{NativeOPF.jl} calls the C ABI from Julia with \code{ccall}.
+\end{itemize}
+
+\paragraph{Limitations.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Model scope.} The solver handles continuous single-period polar AC-OPF with convex quadratic costs. It does not support piecewise-linear costs, generator capability curves, current limits, soft constraints, HVDC links, multiple islands, discrete tap or shunt optimization, storage, or coupled security-constrained OPF.
+  \item \emph{First-order points.} Verification certifies feasibility and first-order stationarity within tolerance, not global or second-order optimality. Section~\ref{sec:worse} lists the known cases where another solver found a lower cost.
+  \item \emph{No globalization guarantee.} The iteration has no filter or merit-function line search, so convergence from arbitrary infeasible or poorly scaled starts is not guaranteed.
+  \item \emph{Benchmark evidence.} The flagship comparison has \benchRepeats{} repeats per arm on one machine. All PGLib nominal files were visible during development. The networks from outside PGLib were run once per arm, and part of them derive from the same sources as PGLib files.
+  \item \emph{Baselines.} Our Coin-HSL license covers \code{MA27} and \code{MC19} only. \code{MA57}, \code{MA97}, \code{Panua Pardiso}, \code{KNITRO} and datacenter GPUs were not run locally.
+  \item \emph{Portable builds.} SIMD kernels are selected at compile time, and a build without AVX2 falls back to scalar kernels, which take \tms{\vIsaScalarOneT/\vIsaAvxTwoOneT} the time of the AVX2 build on \code{78484\_epigrids} on one thread.
+  \item \emph{Unsafe code.} The Rust source contains \code{unsafe} blocks for SIMD intrinsics, the C interface and disjoint worker slices. The AVX2 build passed AddressSanitizer and ThreadSanitizer (with instrumented standard library) under Linux, and AVX-512 kernels passed guard-page bounds tests, but non-x86 architectures and macOS were not tested.
+\end{enumerate}
+
+\paragraph{Planned work.}
+Soft thermal limits with penalty prices would keep the $4\times 4$ block structure and give a bounded answer for the infeasible outages of Section~\ref{sec:rte_n1}. A batch contingency entry point would reuse one symbolic plan across outages.
+
+\paragraph{Availability.}
+The software is source-available under the PolyForm Noncommercial License 1.0.0, which permits noncommercial use and is not an OSI-approved license. Coin-HSL binaries were used only for local benchmarks and are not distributed.
+
+% ============================================================================
+\section{AI-Assisted Development and Verification Statement}
+\label{sec:ai}
+% ============================================================================
+
+The solver, its tests, both external KKT verifiers, the benchmark harness, the internal audits and the drafts of this manuscript were produced by large-language-model coding agents, working under the direction of the author, who set the goals and made the project decisions. The author did not write the code by hand.
+
+The two external verifiers were written by different agents. Neither imports solver code, and each parses the MATPOWER files on its own. They are \emph{not} the work of separate human authors, and agreement between them is weaker evidence than independent human verification, because agents can share training data, instructions and assumptions. Section~\ref{sec:unbounded_va} documents one such shared error: both verifiers had the same incorrect angle box as the solver until an audit compared them with the MATPOWER model definition.
+
+Three kinds of evidence do not depend on the verifiers alone: agreement of the final cost with \code{IPOPT} or \code{MadNLP} where they reach the same point (Table~\ref{tab:flagship}), finite-difference checks of the dual variables (Section~\ref{sec:duals}), and rejection of deliberately corrupted solutions (58 of 58).
+No human expert outside the project has reviewed the code or reproduced the benchmarks.
+
+% ============================================================================
+\appendix
+\section{Methodological Notes and Provenance}
+\label{app:notes}
+% ============================================================================
+
+\subsection{Excluded Baseline Configurations}
+\label{app:pardiso}
+
+\paragraph{\code{MadNLP + PardisoMKL}.}
+In \code{MadCore 0.12.1} on 64-bit Julia, the Pardiso extension passes a detached copy of the matrix values, so \code{PardisoMKL} factorized zeros until we patched the wrapper in process. After the patch it repeated the symbolic analysis whenever a pivot was perturbed, failed \code{6495\_rte} after 56.3\,s, and ran slower on 8 threads than on one on \code{20758\_epigrids} (51.6\,s against 40.4\,s).
+These numbers describe a poorly functioning wrapper on an AMD CPU rather than the solver, so we exclude them and cite published \code{Panua Pardiso} times~\cite{pacaud2026condensed} instead.
+
+\paragraph{\code{MadNLP} warm starts.}
+Our Julia worker did not pass the bound multipliers $(z_L, z_U)$ and left the initial barrier parameter at 0.1, which made \code{MadNLP} warm starts 13\% to 31\% slower than cold starts. We report no warm-start comparison with \code{MadNLP}.
+
+\subsection{KKT Scaling on \texorpdfstring{\code{4661\_sdet\_\_sad}}{4661\_sdet\_\_sad}}
+\label{app:sdet}
+
+On \code{4661\_sdet\_\_sad}, \code{MadNLP+cuDSS} reported success from cold starts at scale 1.02 and reached its iteration limit at 0.97. The successful runs failed the external check. In a diagnostic replay at nominal load it reached the same cost as the other solvers (\$2{,}260{,}951.35) with a power-flow mismatch of $4.86\times 10^{-7}$, but an external residual of $1.15\times 10^{-4}$.
+\code{MadNLP} divides dual residuals by $s_d = \max(100, \|y\|_1 / m)/100$, whereas our external check divides only by $c_{\text{scale}}$. Table~\ref{tab:unseen} lists the successful runs as above the KKT threshold rather than as convergence failures.
+
+\subsection{Algorithm Provenance}
+\label{app:provenance}
+
+The ordering, elimination-tree, factorization, interior-point and parsing routines are independently implemented, with no source copied from \code{SuiteSparse}, \code{Coin-HSL}, \code{MUMPS}, \code{METIS}, \code{IPOPT}, \code{MadNLP} or \code{MATPOWER}. As the code was written by language models, this statement describes the development process and is not a claim about what the models saw in training.
+The exception is \code{sincos\_batch8}, whose range-reduction constants and polynomial coefficients are taken from Sun Microsystems' \code{fdlibm}~\cite{fdlibm1993}. Its notice is reproduced in \code{THIRD\_PARTY\_NOTICES.md}.
+Table~\ref{tab:provenance} lists the published basis of each component.
+
+\begin{table}[t]
+\centering
+\caption{Published basis of each component of \code{native-opf 1.0.0}.}
+\label{tab:provenance}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & Method & References \\
+\midrule
+AC-OPF model and MATPOWER input & Two-port $\pi$-model, \code{makeYbus} polarity & \cite{zimmerman2011matpower,wang2007computational} \\
+$4\times 4$ bus blocks, reduced KKT system & Bus-ordered Newton OPF, reduced correction equation & \cite{sun1984newton,wei1998interior} \\
+Elimination tree, postorder, symbolic reach & Path compression, row-wise $O(\nnz(L))$ reach & \cite{liu1990etree,ng1993supernodal} \\
+Standalone sparse SPD $LDL^\top$ & Left-looking scalar $LDL^\top$ with two right-hand sides & \cite{davis2005ldl,davis2006direct} \\
+$4\times 4$ symmetric indefinite pivots & Complete-pivoting Bunch-Parlett & \cite{bunch1971parlett,bunch1977kaufman} \\
+Predictor-corrector, centrality corrections & Mehrotra, one-sided variant of Gondzio & \cite{mehrotra1992ipm,gondzio1996mcc,torres2001mcc} \\
+Complementarity check & Fischer-Burmeister function in the form of~\eqref{eq:fb_stable} & \cite{fischer1992ncp} \\
+Vectorized sine and cosine & \code{fdlibm} range reduction and polynomials & \cite{fdlibm1993} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}

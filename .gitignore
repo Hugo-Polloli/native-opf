@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+native_opf/build/
+*.pdb
+*.exe
+.ruff_cache/

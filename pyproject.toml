@@ -1,0 +1,5 @@
+[project]
+name = "native-opf-research"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.4.6"]

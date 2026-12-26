@@ -1,0 +1,920 @@
+[
+  {
+    "repo": "MATPOWER",
+    "file": "case_ACTIVSg200.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_ACTIVSg200.m",
+    "size_bytes": 56257,
+    "sha256": "579a07884b01e71a90a6ebf4cb28ef7c4a4f3f93032a9910de0f74903a54dd38",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "genfuel",
+      "gentype",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'ST';\n\t'ST';\n\t'ST';\n\t'ST';\n\t'W2';\n\t'ST';\n\t'ST';\n"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_ACTIVSg500.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_ACTIVSg500.m",
+    "size_bytes": 132411,
+    "sha256": "8ca6d54ea5179eeb03fe29d7b645618e7a86338c172247e81687476660f6dcbe",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "genfuel",
+      "gentype",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'NB';\n\t'NB';\n\t'NB';\n\t'ST';\n\t'ST';\n\t'GT';\n\t'HY';\n"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_ACTIVSg2000.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_ACTIVSg2000.m",
+    "size_bytes": 659546,
+    "sha256": "8d00618de8fd10bf35a599f59d2deebfecd0d86e28fcff73219ad7c4ebab860b",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "genfuel",
+      "gentype",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'W2';\n\t'W2';\n\t'PV';\n\t'W2';\n\t'W2';\n\t'W2';\n\t'W2';\n"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_ACTIVSg10k.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_ACTIVSg10k.m",
+    "size_bytes": 2913834,
+    "sha256": "ead10b25fecc4dcc02f88bacdfb3526fe8b8985b81f7e539c95abddb32575590",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "genfuel",
+      "gentype",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_ACTIVSg25k.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_ACTIVSg25k.m",
+    "size_bytes": 7075994,
+    "sha256": "0b7c131ff6434491f5c0f76dedf67bff155d9cbb91ce67aef5ce275fd8bf3004",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "genfuel",
+      "gentype",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_ACTIVSg70k.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_ACTIVSg70k.m",
+    "size_bytes": 19228996,
+    "sha256": "5df8c785c75f174555d307e05ae279c51f888ebbd85c469dab3265baf3e96293",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "genfuel",
+      "gentype",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_SyntheticUSA.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_SyntheticUSA.m",
+    "size_bytes": 22841930,
+    "sha256": "bfd143b5dd77d3354a0806f947d510fa51a26da3f2f36d477da4be20472b309d",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "dcline",
+      "gen",
+      "gencost",
+      "genfuel",
+      "gentype",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n\t'UN';\n"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case1197.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case1197.m",
+    "size_bytes": 142099,
+    "sha256": "fe3f2aea0b34f0b4f93387ddec5164e3b7b6c3bec2994dcd884a2e99ec5db666",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 1197,
+    "ng": 1,
+    "ne": 1196,
+    "n_rated": 0,
+    "pglib_same_shape": []
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case533mt_hi.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case533mt_hi.m",
+    "size_bytes": 89344,
+    "sha256": "47e14e0942b183a4180e32cbc66aae5e78d366617bc9d315801015b1552796a7",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "invalid bus"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case533mt_lo.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case533mt_lo.m",
+    "size_bytes": 88869,
+    "sha256": "7ddea6f483f53c31eb14889936bb826236632bfa8187d6b81bd4c0d87a06dbce",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "invalid bus"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case145.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case145.m",
+    "size_bytes": 60400,
+    "sha256": "b3f7ed697ff8bd9dcf7bc27b1b69ca918d686789f8e4e8202d3394b0fb2fac50",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'BRU   5A 500';\n\t'BRU  12A25.7';\n\t'BRU  13B25.7'"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case141.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case141.m",
+    "size_bytes": 14994,
+    "sha256": "613c313b92629160c5f250e28bd33b22df316c81a8c6507f5958b3d23fe1c88e",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\n\n\n[PQ, PV, REF, NONE, BUS_I, BUS_TYPE, PD, QD, G"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case136ma.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case136ma.m",
+    "size_bytes": 16383,
+    "sha256": "48881ec7c07559bdb1749c81176e6fceca41748d4a73b3a2691484598c970d42",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\n\n\n[PQ, PV, REF, NONE, BUS_I, BUS_TYPE, PD, QD, G"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case118zh.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case118zh.m",
+    "size_bytes": 12746,
+    "sha256": "6dc38bbceb2fa359099899794590010d0e8f10c4e46dcc9db2aa3ce34b6c8cc1",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\n\n\n[PQ, PV, REF, NONE, BUS_I, BUS_TYPE, PD, QD, G"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case94pi.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case94pi.m",
+    "size_bytes": 9648,
+    "sha256": "164f2ff82fc94d416e69ffa2cde2eeed92c1ba3d0f8b530a9ce47dacf657b048",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\n\n\n[PQ, PV, REF, NONE, BUS_I, BUS_TYPE, PD, QD, G"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case85.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case85.m",
+    "size_bytes": 9748,
+    "sha256": "729fb821592317d9c2560ca8f0ce842e4bfd8da6820e51a6188c0ba9c338c099",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\n\n\n[PQ, PV, REF, NONE, BUS_I, BUS_TYPE, PD, QD, G"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case69.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case69.m",
+    "size_bytes": 8499,
+    "sha256": "7bbdc8c39394eb6c924a64cad49d528bc8e99061823eb0f4a42b22da5c146a2c",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\n\n\n[PQ, PV, REF, NONE, BUS_I, BUS_TYPE, PD, QD, G"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case60nordic.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case60nordic.m",
+    "size_bytes": 12511,
+    "sha256": "52ae6691dfe89fcba4b70a4f26fbd3f08d1996cfd0d736fe6c1d373c5c4561ab",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 60,
+    "ng": 23,
+    "ne": 88,
+    "n_rated": 88,
+    "pglib_same_shape": [
+      "api/pglib_opf_case60_c__api.m",
+      "pglib_opf_case60_c.m",
+      "sad/pglib_opf_case60_c__sad.m"
+    ]
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case59.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case59.m",
+    "size_bytes": 16711,
+    "sha256": "548c63ea26bb9669795b3813bdea414f43511714a05c7562530e9de2130173f5",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "invalid gen"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case33bw.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case33bw.m",
+    "size_bytes": 4866,
+    "sha256": "b40831eeb444669ae876e2996f0dda9f05cd83e81b314b8dfca51e4890cca95d",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\n\n\n[PQ, PV, REF, NONE, BUS_I, BUS_TYPE, PD, QD, G"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_RTS_GMLC.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_RTS_GMLC.m",
+    "size_bytes": 34579,
+    "sha256": "7ce24433cf12711e31a571836dd98e27fc38d523fa472cf3e15bf848cb27056a",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "areas",
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "dcline",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'ADAMS';\n\t'ADLER';\n\t'AGRICOLA';\n\t'AIKEN';\n\t'ALBE"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case9.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case9.m",
+    "size_bytes": 2235,
+    "sha256": "ee50fc7bf9f6019c0f3a3bc94d20978cc667b08f695dc725d00dbd998b358623",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 9,
+    "ng": 3,
+    "ne": 9,
+    "n_rated": 9,
+    "pglib_same_shape": []
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case6ww.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case6ww.m",
+    "size_bytes": 1980,
+    "sha256": "2ddf9154a81e4a5a7bce287b116df328fabf31d9d8ddb55552fff9c97291c65a",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 6,
+    "ng": 3,
+    "ne": 11,
+    "n_rated": 11,
+    "pglib_same_shape": []
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case4gs.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case4gs.m",
+    "size_bytes": 1278,
+    "sha256": "a752c05867eace569e7d67876fa215fd9c0836287b587ae8d312dd4613acf757",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported MATPOWER fields"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case30pwl.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case30pwl.m",
+    "size_bytes": 4384,
+    "sha256": "7dc05238a4bc1a9558d655b67eacbab32c62e05e7bad2ddb92ae69fca46c7448",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "only P polynomial costs"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case30Q.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case30Q.m",
+    "size_bytes": 4419,
+    "sha256": "09a3a50291a82abffc1db8041388007e07ad234d3b97d1c6d77819f68e581fab",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "only P polynomial costs"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case2383wp.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case2383wp.m",
+    "size_bytes": 341067,
+    "sha256": "cffde7da790c36a864e7998ae5ff97367227c6960be7ae8ec0eb50c1bb809bf3",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "invalid gen"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case2736sp.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case2736sp.m",
+    "size_bytes": 717929,
+    "sha256": "4ae16115112eb49f6d939b45760f7445e8a85c9739776b22bfa1059b6a9a3ec1",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "table widths or baseMVA"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case2737sop.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case2737sop.m",
+    "size_bytes": 715512,
+    "sha256": "8b0a269c9358465bf6d5453f2de3a31063e431a214bf8408a018502b1ce8651e",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "table widths or baseMVA"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case2746wp.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case2746wp.m",
+    "size_bytes": 736565,
+    "sha256": "c097e68d95bf6be01a43f21110003fd4babd28dca6dba3bc4b01409112850349",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "table widths or baseMVA"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case2746wop.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case2746wop.m",
+    "size_bytes": 733189,
+    "sha256": "1d7b0b9743a112eb63ca2e814d334f7103f94f8687c3fd5b33376225c79d804b",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "table widths or baseMVA"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case3012wp.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case3012wp.m",
+    "size_bytes": 423242,
+    "sha256": "f919bc0f2dc73d1663296f059744f9dcdb73f46df88a8cbc12bb449c6071764e",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "invalid gen"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case3120sp.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case3120sp.m",
+    "size_bytes": 390281,
+    "sha256": "488856504142a766f092d9867266bffcc097dd967b15004cd84fe5f4ccdf5872",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "invalid gen"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case3375wp.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case3375wp.m",
+    "size_bytes": 484785,
+    "sha256": "f814bc31845cfbfb7754610f3c9b496a2dfd5eb3f86601ff8be015c21653722f",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "invalid gen"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case_ieee30.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case_ieee30.m",
+    "size_bytes": 8052,
+    "sha256": "b3bcc6165577e9e70a39af98f808405233a184289056cab8ce35fbc5a3ad953e",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'Claytor  132';\n\t'Kumis    132';\n\t'Hancock  132'"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case30.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case30.m",
+    "size_bytes": 4999,
+    "sha256": "3d9030311259b553be85d02336b7e1bcb24ec04775bee6671bdb62d18e4e2137",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 30,
+    "ng": 6,
+    "ne": 41,
+    "n_rated": 41,
+    "pglib_same_shape": [
+      "api/pglib_opf_case30_as__api.m",
+      "api/pglib_opf_case30_ieee__api.m",
+      "pglib_opf_case30_as.m",
+      "pglib_opf_case30_ieee.m",
+      "sad/pglib_opf_case30_as__sad.m",
+      "sad/pglib_opf_case30_ieee__sad.m"
+    ]
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case14.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case14.m",
+    "size_bytes": 4597,
+    "sha256": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'Bus 2     HV';\n\t'Bus 3     HV';\n\t'Bus 4     HV'"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case39.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case39.m",
+    "size_bytes": 9628,
+    "sha256": "440833f998d1d8768c620477dacb6afd4e03f25f394bb0d200524513ad3fdc3c",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 39,
+    "ng": 10,
+    "ne": 46,
+    "n_rated": 46,
+    "pglib_same_shape": [
+      "api/pglib_opf_case39_epri__api.m",
+      "pglib_opf_case39_epri.m",
+      "sad/pglib_opf_case39_epri__sad.m"
+    ]
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case57.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case57.m",
+    "size_bytes": 13674,
+    "sha256": "2218325a6e8fe6c7b8b28202f523670459268075a6fd41b4959d66f17d47d28b",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'Turner    V1';\n\t'Logan     V1';\n\t'Sprigg    V1'"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case118.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case118.m",
+    "size_bytes": 33696,
+    "sha256": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \n\t'Pokagon   V2';\n\t'HickryCk  V2';\n\t'NwCarlsl  V2'"
+  },
+  {
+    "repo": "MATPOWER",
+    "file": "case300.m",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/a3a6d8241ef594244c93c14ea49e825c171c2e1b/data/case300.m",
+    "size_bytes": 66034,
+    "sha256": "69a90280e999ef533d94656e0fbc08311f1347c962dd2753ff2005ff5e3f9ac5",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 300,
+    "ng": 69,
+    "ne": 411,
+    "n_rated": 0,
+    "pglib_same_shape": [
+      "api/pglib_opf_case300_ieee__api.m",
+      "pglib_opf_case300_ieee.m",
+      "sad/pglib_opf_case300_ieee__sad.m"
+    ]
+  },
+  {
+    "repo": "PowerModels.jl",
+    "file": "pm_case6.m",
+    "url": "https://raw.githubusercontent.com/lanl-ansi/PowerModels.jl/a4dc99638e39855bf5bad8b220a6ad665862f366/test/data/matpower/case6.m",
+    "size_bytes": 1905,
+    "sha256": "88c250aa16f12b8bc34a2a8b3e0e63433cbd932508f103608e44c95b454e9eae",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "one reference bus required"
+  },
+  {
+    "repo": "PowerModels.jl",
+    "file": "pm_case7_tplgy.m",
+    "url": "https://raw.githubusercontent.com/lanl-ansi/PowerModels.jl/a4dc99638e39855bf5bad8b220a6ad665862f366/test/data/matpower/case7_tplgy.m",
+    "size_bytes": 2764,
+    "sha256": "9bc7d39c23b7c3d18a4d37e4d5159b902e54ff2b97615196e7a7bfdce00c3516",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "dcline",
+      "gen",
+      "gencost",
+      "storage",
+      "switch",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported MATPOWER fields"
+  },
+  {
+    "repo": "PowerModels.jl",
+    "file": "pm_case9.m",
+    "url": "https://raw.githubusercontent.com/lanl-ansi/PowerModels.jl/a4dc99638e39855bf5bad8b220a6ad665862f366/test/data/matpower/case9.m",
+    "size_bytes": 2193,
+    "sha256": "a82d8af848130edcba2161c10ea8b0102e89685c7315f7359001f2b7df8742dc",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 9,
+    "ng": 3,
+    "ne": 9,
+    "n_rated": 9,
+    "pglib_same_shape": []
+  },
+  {
+    "repo": "PowerModels.jl",
+    "file": "pm_case24.m",
+    "url": "https://raw.githubusercontent.com/lanl-ansi/PowerModels.jl/a4dc99638e39855bf5bad8b220a6ad665862f366/test/data/matpower/case24.m",
+    "size_bytes": 9996,
+    "sha256": "da01cf18b8c23a6ddc121d18303494c1cf757c0ebc9012c604d86dea4a3e2aa4",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "areas",
+      "baseMVA",
+      "branch",
+      "bus",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": true,
+    "nb": 24,
+    "ng": 33,
+    "ne": 38,
+    "n_rated": 38,
+    "pglib_same_shape": [
+      "api/pglib_opf_case24_ieee_rts__api.m",
+      "pglib_opf_case24_ieee_rts.m",
+      "sad/pglib_opf_case24_ieee_rts__sad.m"
+    ]
+  },
+  {
+    "repo": "PowerModels.jl",
+    "file": "pm_frankenstein_00.m",
+    "url": "https://raw.githubusercontent.com/lanl-ansi/PowerModels.jl/a4dc99638e39855bf5bad8b220a6ad665862f366/test/data/matpower/frankenstein_00.m",
+    "size_bytes": 2010,
+    "sha256": "1d585f2d57780286dc0310d7f9a8f689b5220f8a8fd81268750ba8d977b17e6c",
+    "pglib_sha_match": null,
+    "mpc_fields": [
+      "baseMVA",
+      "branch",
+      "bus",
+      "bus_name",
+      "gen",
+      "gencost",
+      "version"
+    ],
+    "convert_ok": false,
+    "convert_error": "unsupported syntax near \r\n'FAV PLACE 05';\r\n'FAV PLC 08';\r\n'FAV PLACE 09';\r"
+  }
+]
